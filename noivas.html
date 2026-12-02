@@ -2535,6 +2535,55 @@
           e.stopPropagation();
           animateDressTo(targetDressProgress + e.deltaY * 0.0011);
         }, { passive: false });
+
+        // Suporte ao toque no celular (arrastar dentro da área do vestido)
+        let lastTouchY = 0;
+        let lastTouchX = 0;
+        let touchMode = null;
+
+        dressZone.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1) return;
+          lastTouchY = e.touches[0].clientY;
+          lastTouchX = e.touches[0].clientX;
+          touchMode = null;
+        }, { passive: true });
+
+        dressZone.addEventListener("touchmove", (e) => {
+          if (e.touches.length !== 1 || touchMode === "page") return;
+
+          const curY = e.touches[0].clientY;
+          const curX = e.touches[0].clientX;
+          const dy = lastTouchY - curY;
+          const dx = lastTouchX - curX;
+          lastTouchY = curY;
+          lastTouchX = curX;
+
+          if (!touchMode) {
+            if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+            const goingUpAtStart = targetDressProgress <= 0.001 && dy < 0;
+            const goingDownAtEnd = targetDressProgress >= 0.999 && dy > 0;
+
+            if (Math.abs(dy) >= Math.abs(dx) && (goingUpAtStart || goingDownAtEnd)) {
+              touchMode = "page";
+              return;
+            }
+            touchMode = "dress";
+          }
+
+          const delta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+          const goingUpAtStart = targetDressProgress <= 0.001 && delta < 0;
+          const goingDownAtEnd = targetDressProgress >= 0.999 && delta > 0;
+
+          if (goingUpAtStart || goingDownAtEnd) return;
+
+          if (e.cancelable) e.preventDefault();
+          e.stopPropagation();
+          animateDressTo(targetDressProgress + delta * 0.0032);
+        }, { passive: false });
+
+        dressZone.addEventListener("touchend", () => {
+          touchMode = null;
+        }, { passive: true });
       }
 
       // Clique nos botões 01 / 02 / 03 (funciona no desktop e no celular!)
