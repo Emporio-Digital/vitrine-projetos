@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonhos de Noiva — Alta-Costura, Véus &amp; Peças Exclusivas</title>
+  <meta name="description" content="Vestidos de noiva autorais, véus em tule francês e curadoria exclusiva para o seu grande dia." />
+  <link rel="icon" type="image/png" href="noivas-logo.png" />
+  <link rel="apple-touch-icon" href="noivas-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — ATELIER DAYLIGHT LUXURY
+       ========================================================================== */
+    :root {
+      --bg-cream: #FFFFFF;
+      --bg-warm: #F3E5CF;
+      --ink-dark: #111410;
+      --ink-muted: #454A42;
+      --olive-deep: #1D331E;
+      --olive-soft: #2E4B30;
+      --champagne: #C79A4B;
+      --champagne-light: #F2DBAE;
+      --border-hairline: rgba(17, 20, 16, 0.12);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.95);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+    }
+
+    /* ==========================================================================
+       2. RESET & LENIS SMOOTH SCROLL
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #E8E1D5 0%, #D4C8B4 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+
+    .container {
+      width: min(1240px, 90vw);
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--olive-soft);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background-color: var(--champagne);
+    }
+
+    .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+    }
+
+    .serif-title em {
+      font-style: italic;
+      color: var(--olive-soft);
+    }
+
+    /* ==========================================================================
+       3. NAVBAR DE VIDRO ESTILO APPLE
+       ========================================================================== */
+    .navbar-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding-inline: 16px;
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      width: min(1160px, 100%);
+      height: 60px; /* Altura mantida intacta */
+      padding: 0 10px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 12px 36px rgba(17, 20, 16, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      overflow: visible; /* Permite o logo grande respirar sem aumentar o menu */
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .navbar.is-scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 18px 46px rgba(17, 20, 16, 0.14),
+        inset 0 1px 0 #FFFFFF;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    /* Logo grande sem alterar os 60px do menu */
+    .brand-logo {
+      height: 76px;
+      width: auto;
+      max-width: 140px;
+      margin: -8px 0;
+      object-fit: contain;
+      background: none !important;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--champagne);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s var(--ease-apple);
+    }
+
+    .nav-links a:hover { color: var(--ink-dark); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: var(--olive-deep);
+      color: #FAF8F5;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.35s var(--ease-apple), background 0.35s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink-dark);
+      transform: scale(1.03);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-hamburger,
+    .mobile-menu {
+      display: none;
+    }
+
+    /* ==========================================================================
+       4. HERO FULL-BLEED CINEMATOGRÁFICO (FOTO NÍTIDA DE FUNDO)
+       ========================================================================== */
+    .hero-full {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 64px;
+      overflow: hidden;
+      background: #1C1A17;
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-bg-wrap picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-bg-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.03) saturate(1.04);
+    }
+
+    /* Véu translúcido mais leve e sem desfoque para manter a foto 100% nítida */
+    .hero-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(
+        circle at 50% 48%,
+        rgba(20, 18, 15, 0.26) 0%,
+        rgba(16, 15, 12, 0.42) 64%,
+        rgba(14, 13, 10, 0.58) 100%
+      );
+    }
+
+    .hero-full-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      color: #FAF8F5;
+    }
+
+    .hero-full-grid {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0;
+      max-width: 920px;
+      margin-inline: auto;
+    }
+
+    .hero-full-grid > div:first-child,
+    .hero-tagline-row,
+    .hero-subtitle,
+    .hero-glass-meta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-full-grid > div:first-child::before,
+    .hero-tagline-row::before,
+    .hero-subtitle::before,
+    .hero-glass-meta::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        closest-side at 50% 50%,
+        rgba(18, 16, 13, 0.32) 0%,
+        rgba(18, 16, 13, 0.16) 58%,
+        transparent 100%
+      );
+      backdrop-filter: blur(6px) saturate(108%);
+      -webkit-backdrop-filter: blur(6px) saturate(108%);
+      -webkit-mask-image: radial-gradient(
+        closest-side at 50% 50%,
+        #000 32%,
+        rgba(0, 0, 0, 0.55) 68%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        closest-side at 50% 50%,
+        #000 32%,
+        rgba(0, 0, 0, 0.55) 68%,
+        transparent 100%
+      );
+    }
+
+    .hero-full-grid > div:first-child::before { inset: -24px -52px; }
+    .hero-tagline-row::before { inset: -14px -42px; }
+    .hero-subtitle::before { inset: -18px -44px; }
+    .hero-glass-meta::before { inset: -12px -34px; }
+
+    .hero-full .eyebrow {
+      color: var(--champagne-light);
+      justify-content: center;
+    }
+
+    .hero-full .eyebrow::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background-color: var(--champagne);
+    }
+
+    .hero-title {
+      margin-top: 18px;
+      font-size: clamp(3.4rem, 6.8vw, 6.2rem);
+      line-height: 0.96;
+      color: #FFFFFF;
+      text-shadow: 0 14px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    .hero-title em {
+      color: var(--champagne-light);
+    }
+
+    .hero-line { display: block; overflow: hidden; }
+    .hero-line > span { display: inline-block; }
+
+    .hero-tagline-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    .hero-tagline-line {
+      width: min(560px, 78%);
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(242, 219, 174, 0.58) 50%,
+        transparent 100%
+      );
+      margin-bottom: 18px;
+    }
+
+    .hero-tagline-text {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-right-col {
+      max-width: 580px;
+      margin-top: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.06rem;
+      color: rgba(250, 248, 245, 0.92);
+      font-weight: 300;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-glass-meta {
+      display: flex;
+      justify-content: center;
+      margin-top: 42px;
+    }
+
+    .hero-glass-meta a {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(250, 248, 245, 0.74);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      transition: color 0.25s ease, transform 0.3s var(--ease-apple);
+    }
+
+    .hero-glass-meta a:hover {
+      color: var(--champagne-light);
+      transform: translateY(2px);
+    }
+
+    .btn-light-luxury {
+      height: 52px;
+      padding: 0 28px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      transition: transform 0.35s var(--ease-apple), background 0.3s ease;
+    }
+
+    .btn-light-luxury:hover {
+      background: var(--champagne-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-glass-dark {
+      height: 52px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FAF8F5;
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s ease, transform 0.35s var(--ease-apple);
+    }
+
+    .btn-glass-dark:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. PALCO 3D APPLE — SHOWCASE DOS 3 VESTIDOS (SEM CARDS!)
+       ========================================================================== */
+    .atelier-stage-section {
+      position: relative;
+      min-height: 100svh;
+      padding: 105px 0 60px;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(circle at 22% 45%, #F5E6CE 0%, #FFFFFF 64%);
+      overflow: hidden;
+    }
+
+    .atelier-stage-grid {
+      display: grid;
+      grid-template-columns: auto minmax(0, 470px);
+      justify-content: center;
+      align-items: center;
+      gap: clamp(32px, 6vw, 88px);
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+    }
+
+    /* Palco 3D Vertical para Vestidos */
+    .dress-perspective {
+      perspective: 1800px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      transition: box-shadow 0.4s ease;
+    }
+
+    #dressZone:hover .dress-frame-3d {
+      box-shadow:
+        0 45px 95px rgba(24, 27, 23, 0.2),
+        0 0 0 2px rgba(199, 154, 75, 0.65);
+    }
+
+    .atelier-step-btn {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .atelier-step-btn.is-active {
+      background: var(--olive-deep);
+      color: #FFFFFF;
+    }
+
+    .dress-halo {
+      position: absolute;
+      width: 78%;
+      height: 78%;
+      top: 11%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(191, 162, 112, 0.22) 0%, rgba(191, 162, 112, 0) 72%);
+      filter: blur(24px);
+      pointer-events: none;
+    }
+
+    .dress-frame-3d {
+      width: min(440px, 84vw);
+      aspect-ratio: 3 / 4.1;
+      border-radius: 220px 220px 26px 26px; /* Arco escultural estilo atelier */
+      overflow: hidden;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      box-shadow:
+        0 40px 90px rgba(24, 27, 23, 0.16),
+        0 0 0 1px rgba(191, 162, 112, 0.28);
+      background: #E8E1D5;
+    }
+
+    .dress-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dress-layer img {
+      object-position: center top;
+    }
+
+    .dress-layer-2,
+    .dress-layer-3 {
+      opacity: 0;
+    }
+
+    .dress-floating-tag {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      z-index: 4;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Coluna Editorial Direita (Tipografia pura, sem caixas) */
+    .atelier-story-col {
+      position: relative;
+    }
+
+    .atelier-chapters-wrap {
+      margin-top: 26px;
+      display: grid;
+      min-height: 260px;
+      align-items: center;
+    }
+
+    .atelier-chapter {
+      grid-area: 1 / 1;
+    }
+
+    .chapter-index {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--champagne);
+    }
+
+    .atelier-chapter h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin-top: 8px;
+      color: var(--ink-dark);
+    }
+
+    .atelier-chapter p {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 460px;
+      font-weight: 300;
+    }
+
+    .chapter-specs {
+      margin-top: 22px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--olive-soft);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 16px;
+    }
+
+    .atelier-progress-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .atelier-progress-track {
+      width: 180px;
+      height: 2px;
+      background: rgba(24, 27, 23, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .atelier-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--olive-deep);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .atelier-progress-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       5B. PASSARELA INFINITA — VITRINE DOS 10 VESTIDOS
+       ========================================================================== */
+    .runway-section {
+      padding: 96px 0 110px;
+      background: var(--bg-cream);
+      border-top: 1px solid var(--border-hairline);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .runway-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .runway-header h2 {
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      margin-top: 12px;
+    }
+
+    .runway-hint {
+      max-width: 340px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      font-weight: 300;
+    }
+
+    .runway-viewport {
+      width: 100%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 7%,
+        #000 93%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 7%,
+        #000 93%,
+        transparent 100%
+      );
+    }
+
+    .runway-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .runway-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      padding-right: 24px;
+      flex-shrink: 0;
+    }
+
+    .runway-item {
+      position: relative;
+      width: clamp(235px, 21vw, 300px);
+      aspect-ratio: 3 / 4.2;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #E8E1D5;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 22px 50px rgba(17, 20, 16, 0.1);
+      transition: box-shadow 0.45s var(--ease-apple);
+    }
+
+    .runway-item:nth-child(even) {
+      margin-top: 26px;
+    }
+
+    .runway-item img {
+      object-position: center top;
+      transition: transform 0.85s var(--ease-apple);
+    }
+
+    .runway-item:hover {
+      box-shadow:
+        0 30px 64px rgba(17, 20, 16, 0.16),
+        0 0 0 1.5px rgba(199, 154, 75, 0.55);
+    }
+
+    .runway-item:hover img {
+      transform: scale(1.045);
+    }
+
+    .runway-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      background: linear-gradient(180deg, transparent 0%, rgba(17, 20, 16, 0.62) 100%);
+      pointer-events: none;
+    }
+
+    .runway-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      z-index: 2;
+      color: #FAF8F5;
+      pointer-events: none;
+    }
+
+    .runway-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--champagne-light);
+    }
+
+    .runway-name {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.15;
+      margin-top: 2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .runway-fabric {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 248, 245, 0.8);
+    }
+
+    /* ==========================================================================
+       6. SEÇÃO DOS VÉUS — LOOKBOOK INTELIGENTE DE 10 VÉUS (ZERO CARDS)
+       ========================================================================== */
+    .veils-section {
+      padding: 105px 0;
+      background: var(--bg-warm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .veils-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+      align-items: center;
+      gap: clamp(28px, 4.5vw, 64px);
+    }
+
+    .veils-editorial-col,
+    .veils-showcase-col {
+      min-width: 0;
+    }
+
+    .veils-heading {
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      margin-top: 14px;
+    }
+
+    .veils-desc {
+      margin-top: 16px;
+      color: var(--ink-muted);
+      max-width: 450px;
+      font-weight: 300;
+    }
+
+    .veil-filter-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .veil-filter-btn {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.45);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s var(--ease-apple);
+    }
+
+    .veil-filter-btn:hover {
+      border-color: var(--olive-deep);
+      color: var(--ink-dark);
+    }
+
+    .veil-filter-btn.is-active {
+      background: var(--olive-deep);
+      border-color: var(--olive-deep);
+      color: #FAF8F5;
+    }
+
+    .veil-active-dossier {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .veil-dossier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .veil-counter-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .veil-counter {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--champagne);
+    }
+
+    .veil-style-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive-soft);
+    }
+
+    .veil-nav-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .veil-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.65);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      transition: background 0.3s ease, color 0.3s ease, transform 0.25s var(--ease-apple), border-color 0.3s ease;
+    }
+
+    .veil-nav-btn:hover {
+      background: var(--olive-deep);
+      border-color: var(--olive-deep);
+      color: #FAF8F5;
+      transform: scale(1.06);
+    }
+
+    .veil-active-title {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink-dark);
+    }
+
+    .veil-active-desc {
+      margin-top: 10px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+      max-width: 440px;
+      min-height: 48px;
+    }
+
+    .veil-active-specs {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--olive-soft);
+    }
+
+    .veil-progress-track {
+      margin-top: 22px;
+      width: 100%;
+      height: 1.5px;
+      background: var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .veil-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--champagne);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .veil-visual-stage {
+      position: relative;
+      width: min(100%, 580px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      margin-left: auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 36px 80px rgba(24, 27, 23, 0.14);
+      background: #E8E1D5;
+      touch-action: pan-y;
+    }
+
+    .veil-visual-stage::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 26%;
+      background: linear-gradient(180deg, transparent 0%, rgba(17, 20, 16, 0.54) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .veil-photo {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.75s var(--ease-apple), transform 1.05s var(--ease-apple);
+    }
+
+    .veil-photo img {
+      object-position: center top;
+    }
+
+    .veil-photo.is-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .veil-glass-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 22px;
+      right: 22px;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .veil-glass-pill strong {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .veil-glass-pill span {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(242, 219, 174, 0.92);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .veil-thumbs-wrap {
+      width: min(100%, 580px);
+      margin-top: 14px;
+      margin-left: auto;
+    }
+
+    .veil-thumbs-track {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .veil-thumbs-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .veil-thumb {
+      position: relative;
+      flex: 0 0 50px;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      opacity: 0.56;
+      transform: scale(0.95);
+      border: 1.5px solid transparent;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-apple), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .veil-thumb img {
+      object-position: center top;
+    }
+
+    .veil-thumb:hover {
+      opacity: 0.9;
+      transform: scale(0.99);
+    }
+
+    .veil-thumb.is-active {
+      opacity: 1;
+      transform: scale(1);
+      border-color: var(--champagne);
+      box-shadow: 0 10px 24px rgba(17, 20, 16, 0.16);
+    }
+
+    .veil-thumb-num {
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 20, 16, 0.64);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FAF8F5;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* ==========================================================================
+       7. ATMOSFERA DA MESA — INTERLÚDIO FULL-WIDTH PARALLAX
+       ========================================================================== */
+    .atmosphere-section {
+      position: relative;
+      height: clamp(460px, 72vh, 720px);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 64px 0;
+      color: #FAF8F5;
+    }
+
+    .atmosphere-bg {
+      position: absolute;
+      inset: -12% 0;
+      z-index: 1;
+    }
+
+    .atmosphere-bg picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .atmosphere-bg img {
+      filter: contrast(1.03) saturate(1.04);
+    }
+
+    .atmosphere-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(20, 18, 15, 0.06) 10%, rgba(20, 18, 15, 0.48) 100%);
+    }
+
+    .atmosphere-content {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+    }
+
+    .atmosphere-content::before {
+      content: "";
+      position: absolute;
+      inset: -38px -56px;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(
+        closest-side at 44% 50%,
+        rgba(18, 16, 13, 0.36) 0%,
+        rgba(18, 16, 13, 0.18) 60%,
+        transparent 100%
+      );
+      backdrop-filter: blur(6px) saturate(108%);
+      -webkit-backdrop-filter: blur(6px) saturate(108%);
+      -webkit-mask-image: radial-gradient(
+        closest-side at 44% 50%,
+        #000 42%,
+        rgba(0, 0, 0, 0.58) 74%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        closest-side at 44% 50%,
+        #000 42%,
+        rgba(0, 0, 0, 0.58) 74%,
+        transparent 100%
+      );
+    }
+
+    .atmosphere-content h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      margin-top: 12px;
+      color: #FAF8F5;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    .atmosphere-content h2 em {
+      color: var(--champagne-light);
+    }
+
+    .atmosphere-content p {
+      margin-top: 14px;
+      color: rgba(250, 248, 245, 0.92);
+      max-width: 520px;
+      font-weight: 300;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.48);
+    }
+
+    /* ==========================================================================
+       8. DEPOIMENTO INTERATIVO, RITUAL DO ATELIER & CONVITE FINAL
+       ========================================================================== */
+    .quote-section {
+      padding: 130px 0 90px;
+      text-align: center;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 4.5rem;
+      line-height: 0.5;
+      color: var(--champagne);
+    }
+
+    .quote-stage {
+      margin: 26px auto 0;
+      max-width: 880px;
+      min-height: 170px;
+      display: grid;
+      align-items: center;
+    }
+
+    .quote-item {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+    }
+
+    .quote-item.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.3vw, 2.9rem);
+      line-height: 1.22;
+      color: var(--ink-dark);
+    }
+
+    .quote-author {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive-soft);
+    }
+
+    .quote-tabs {
+      margin-top: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-warm);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .quote-tab-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .quote-tab-btn.is-active {
+      background: var(--olive-deep);
+      color: #FAF8F5;
+    }
+
+    /* Ritual do Atelier — Fluxo Minimalista sem Cards */
+    .ritual-section {
+      padding: 52px 0 56px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .ritual-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .ritual-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      margin-top: 8px;
+    }
+
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .ritual-step {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      position: relative;
+      transition: border-color 0.4s ease;
+    }
+
+    .ritual-step::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--champagne) 0%, rgba(199, 154, 75, 0.2) 100%);
+      transition: width 0.7s var(--ease-apple);
+    }
+
+    .ritual-step:hover::before,
+    .ritual-step.is-lit::before {
+      width: 100%;
+    }
+
+    .ritual-step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .ritual-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--champagne);
+      flex-shrink: 0;
+    }
+
+    .ritual-step h3 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 400;
+      margin-top: 0;
+      color: var(--ink-dark);
+    }
+
+    .ritual-step p {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      font-weight: 300;
+    }
+
+    /* CTA Final Editorial — Bordas Nítidas & Atmosfera Atelier */
+    .cta-banner {
+      width: 100%;
+      padding: 58px 0 54px;
+      background: radial-gradient(
+        ellipse 85% 95% at 50% 0%,
+        #243825 0%,
+        #151E16 58%,
+        #0F1410 100%
+      );
+      color: #FFFFFF;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before,
+    .cta-banner::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(242, 219, 174, 0.38) 50%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .cta-banner::before { top: 0; }
+    .cta-banner::after { bottom: 0; }
+
+    .cta-aura {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 219, 174, 0.14) 0%, rgba(199, 154, 75, 0) 68%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.25s ease-out;
+    }
+
+    .cta-banner:hover .cta-aura {
+      opacity: 1;
+    }
+
+    .cta-banner-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      margin-inline: auto;
+    }
+
+    .cta-banner .eyebrow {
+      justify-content: center;
+      color: var(--champagne-light);
+    }
+
+    .cta-banner .eyebrow::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background-color: var(--champagne);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      line-height: 1.04;
+      max-width: 560px;
+      margin: 12px auto 0;
+    }
+
+    .cta-banner h2 em { color: var(--champagne-light); }
+
+    .cta-banner p {
+      margin: 10px auto 0;
+      max-width: 440px;
+      font-size: 0.88rem;
+      color: rgba(250, 248, 245, 0.8);
+      font-weight: 300;
+    }
+
+    .cta-buttons-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-champagne {
+      height: 46px;
+      padding: 0 26px;
+      border-radius: var(--radius-pill);
+      background: var(--champagne-light);
+      color: var(--ink-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      transition: transform 0.35s var(--ease-apple), background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-champagne:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-banner .btn-glass-dark {
+      height: 46px;
+      padding: 0 22px;
+      font-size: 0.82rem;
+    }
+
+    .cta-meta-strip {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 22px;
+      flex-wrap: wrap;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250, 248, 245, 0.62);
+    }
+
+    .cta-meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--champagne);
+    }
+
+    /* ==========================================================================
+       9. FOOTER EDITORIAL LUXO & MODAL GLASSMORPHISM
+       ========================================================================== */
+    .footer {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border-hairline);
+      padding: 72px 0 42px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--ink-dark);
+    }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink-dark);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-credit {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--ink-dark);
+    }
+
+    @media (max-width: 900px) {
+      .ritual-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .quote-tabs { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(24, 27, 23, 0.5);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      width: min(520px, 100%);
+      border-radius: var(--radius-lg);
+      background: var(--bg-cream);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 36px;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.25);
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.45s var(--ease-apple);
+      position: relative;
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-warm);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .modal-panel h3 {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    .form-grid {
+      margin-top: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .form-input:focus { border-color: var(--olive-deep); }
+
+    /* ==========================================================================
+       10. RESPONSIVIDADE MOBILE (INSTAGRAM TRAFFIC)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+
+      .nav-hamburger {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(17, 20, 16, 0.05);
+        border: 1px solid rgba(17, 20, 16, 0.1);
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4.5px;
+        flex-shrink: 0;
+        transition: background 0.3s ease, border-color 0.3s ease;
+      }
+
+      .nav-hamburger span {
+        width: 16px;
+        height: 1.5px;
+        background: var(--ink-dark);
+        border-radius: 2px;
+        transition: transform 0.35s var(--ease-apple), opacity 0.25s ease;
+      }
+
+      .nav-hamburger.is-open {
+        background: var(--olive-deep);
+        border-color: var(--olive-deep);
+      }
+
+      .nav-hamburger.is-open span {
+        background: #FAF8F5;
+      }
+
+      .nav-hamburger.is-open span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      .nav-hamburger.is-open span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-hamburger.is-open span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .mobile-menu {
+        display: block;
+        position: fixed;
+        top: 88px;
+        left: 16px;
+        right: 16px;
+        max-width: 480px;
+        margin-inline: auto;
+        padding: 14px 20px 20px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(26px) saturate(190%);
+        -webkit-backdrop-filter: blur(26px) saturate(190%);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 24px 60px rgba(17, 20, 16, 0.16);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px) scale(0.98);
+        transition: opacity 0.35s var(--ease-apple), transform 0.35s var(--ease-apple);
+      }
+
+      .mobile-menu.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+
+      .mobile-menu-links {
+        list-style: none;
+        display: grid;
+      }
+
+      .mobile-menu-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 4px;
+        border-bottom: 1px solid var(--border-hairline);
+        font-family: var(--font-serif);
+        font-size: 1.45rem;
+        color: var(--ink-dark);
+        transition: padding-left 0.3s var(--ease-apple), color 0.25s ease;
+      }
+
+      .mobile-menu-links a:hover,
+      .mobile-menu-links a:active {
+        padding-left: 8px;
+        color: var(--olive-soft);
+      }
+
+      .mobile-menu-links li:last-child a {
+        border-bottom: none;
+      }
+
+      .mobile-menu-cta {
+        margin-top: 14px;
+        width: 100%;
+        height: 46px;
+        border-radius: var(--radius-pill);
+        background: var(--olive-deep);
+        color: #FAF8F5;
+        font-size: 0.84rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .mobile-menu-meta {
+        margin-top: 12px;
+        text-align: center;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .atelier-stage-section {
+        padding: 90px 0 40px;
+      }
+
+      .atelier-stage-grid,
+      .veils-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .dress-frame-3d {
+        width: min(300px, 74vw);
+        aspect-ratio: 3 / 3.8;
+      }
+
+      .atelier-chapters-wrap {
+        min-height: 210px;
+        margin-top: 14px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar { height: 54px; padding: 0 8px 0 14px; }
+      .brand { font-size: 1.12rem; gap: 8px; white-space: nowrap; }
+      .brand-logo { height: 54px; margin: -6px 0; }
+      .nav-actions { gap: 6px; }
+      .nav-cta { height: 36px; padding: 0 12px; font-size: 0.72rem; white-space: nowrap; }
+      .nav-hamburger { width: 36px; height: 36px; }
+      .mobile-menu { top: 82px; }
+      .hero-full { padding: 112px 0 48px; }
+      .hero-full-grid > div:first-child::before { inset: -16px -18px; }
+      .hero-tagline-row::before { inset: -12px -16px; }
+      .hero-subtitle::before { inset: -14px -18px; }
+      .hero-glass-meta::before { inset: -10px -22px; }
+      .hero-full .eyebrow { font-size: 0.66rem; letter-spacing: 0.18em; gap: 10px; }
+      .hero-full .eyebrow::before,
+      .hero-full .eyebrow::after { width: 18px; }
+      .hero-title { font-size: clamp(2.55rem, 10.5vw, 3.3rem); margin-top: 14px; }
+      .hero-tagline-row { margin-top: 18px; }
+      .hero-tagline-line { margin-bottom: 14px; }
+      .hero-tagline-text { font-size: 0.64rem; letter-spacing: 0.16em; line-height: 1.6; max-width: 310px; }
+      .hero-right-col { margin-top: 14px; }
+      .hero-subtitle { font-size: 0.94rem; max-width: 330px; margin-inline: auto; }
+      .hero-actions { margin-top: 24px; gap: 10px; }
+      .hero-glass-meta { margin-top: 28px; }
+      .runway-section { padding: 72px 0 80px; }
+      .runway-header { margin-bottom: 30px; }
+      .runway-viewport {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      }
+      .runway-group { gap: 14px; padding-right: 14px; }
+      .runway-item { width: 205px; border-radius: 18px; }
+      .runway-item:nth-child(even) { margin-top: 14px; }
+      .veils-section { padding: 84px 0; }
+      .veil-visual-stage,
+      .veil-thumbs-wrap { margin-inline: auto; }
+      .veil-visual-stage { aspect-ratio: 1 / 1; height: auto; }
+      .veil-thumb { flex: 0 0 54px; }
+      .veil-glass-pill { flex-direction: column; align-items: flex-start; gap: 2px; padding: 0; left: 16px; right: 16px; bottom: 14px; }
+      .veil-glass-pill strong { font-size: 1.05rem; }
+      .veil-glass-pill span { font-size: 0.62rem; }
+      .atmosphere-content::before { inset: -22px -20px; }
+      .modal-panel { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR DE VIDRO -->
+  <header class="navbar-wrap">
+    <nav class="navbar" id="mainNavbar">
+      <a href="#topo" class="brand">
+        <!-- Coloque o arquivo da sua logo aqui (PNG transparente ou SVG) -->
+        <img src="noivas-logo.png" alt="Logo Sonhos de Noiva" class="brand-logo" />
+        Sonhos de Noiva
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#colecao-3d">Vestidos</a></li>
+        <li><a href="#veus">Véus &amp; Rendas</a></li>
+        <li><a href="#atmosfera">Atmosfera</a></li>
+        <li><a href="#ritual">Experiência</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-cta" type="button" data-open-visit>
+          Agendar Prova
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <button
+          class="nav-hamburger"
+          type="button"
+          id="navHamburger"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul class="mobile-menu-links">
+        <li><a href="#colecao-3d"><span>Vestidos</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#veus"><span>Véus &amp; Rendas</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#atmosfera"><span>Atmosfera</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#ritual"><span>Experiência</span><span aria-hidden="true">→</span></a></li>
+      </ul>
+
+      <button class="mobile-menu-cta" type="button" data-open-visit>
+        Agendar Prova
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <div class="mobile-menu-meta">Jardins • São Paulo • Hora Marcada</div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO FULL-BLEED COM A FOTO NO FUNDO BEM NÍTIDA -->
+    <section class="hero-full">
+      <div class="hero-bg-wrap">
+        <picture>
+          <source media="(min-width: 901px)" srcset="noivas-hero-desktop.jpg" />
+          <img src="noivas-hero.jpg" id="heroBgImg" alt="Cerimônia ao pôr do sol — Sonhos de Noiva Bridal" />
+        </picture>
+      </div>
+      <div class="hero-bg-scrim"></div>
+
+      <div class="hero-full-content">
+        <div class="container">
+          <div class="hero-full-grid">
+            <div>
+              <span class="eyebrow">Atelier &amp; Curadoria Bridal</span>
+              <h1 class="serif-title hero-title">
+                <span class="hero-line"><span>Cada detalhe</span></span>
+                <span class="hero-line"><span>para viver o <em>Sim</em></span></span>
+                <span class="hero-line"><span>que sempre sonhou.</span></span>
+              </h1>
+            </div>
+
+            <div class="hero-tagline-row">
+              <span class="hero-tagline-line" aria-hidden="true"></span>
+              <p class="hero-tagline-text">Vestidos Autorais · Véus Franceses · Alta-Costura · Sob Medida</p>
+            </div>
+
+            <div class="hero-right-col">
+              
+              <div class="hero-actions">
+                <button class="btn-light-luxury" type="button" data-open-visit>
+                  Agendar Prova
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a href="#colecao-3d" class="btn-glass-dark">
+                  Explorar Coleção
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-glass-meta">
+              <a href="#colecao-3d">Role para explorar ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALCO 3D APPLE — OS 3 VESTIDOS SEM CARDS -->
+    <section class="atelier-stage-section" id="colecao-3d">
+      <div class="container">
+        <!-- Área isolada: da borda esquerda do vestido até a última letra do texto -->
+        <div class="atelier-stage-grid" id="dressZone">
+          <div class="dress-perspective">
+            <div class="dress-halo"></div>
+            <div class="dress-frame-3d" id="dressFrame3D">
+              <div class="dress-layer dress-layer-1" id="dressLayer1">
+                <img src="noivas-vestido-1.jpg" alt="Vestido Lumière em seda pura" />
+              </div>
+              <div class="dress-layer dress-layer-2" id="dressLayer2">
+                <img src="noivas-vestido-2.jpg" alt="Vestido Céleste com renda francesa" />
+              </div>
+              <div class="dress-layer dress-layer-3" id="dressLayer3">
+                <img src="noivas-vestido-3.jpg" alt="Vestido Solenne silhueta fluida" />
+              </div>
+              <div class="dress-floating-tag" id="dressTag">Peça 01 • Role aqui para girar ↕</div>
+            </div>
+          </div>
+
+          <!-- Texto editorial fluido trocando com os vestidos -->
+          <div class="atelier-story-col">
+            <span class="eyebrow">Coleção Atelier em Movimento</span>
+
+            <div class="atelier-chapters-wrap">
+              <article class="atelier-chapter" id="dressChapter1">
+                <span class="chapter-index">01 / Vestido Lumière</span>
+                <h2>Seda pura com caimento <em>escultural.</em></h2>
+                <p>Construído em zibeline de seda italiana com decote arquitetônico que alonga a silhueta e reflete a luz dourada do fim de tarde.</p>
+                <div class="chapter-specs">
+                  <span>Zibeline Italiano</span>
+                  <span>Sob Medida</span>
+                  <span>Acabamento à Mão</span>
+                </div>
+              </article>
+
+              <article class="atelier-chapter" id="dressChapter2" style="opacity: 0;">
+                <span class="chapter-index">02 / Vestido Céleste</span>
+                <h2>Renda francesa aplicada <em>pétala a pétala.</em></h2>
+                <p>Transparência delicada no colo com aplicações botânicas em chantilly e saia fluida em organza de seda de movimento hipnótico.</p>
+                <div class="chapter-specs">
+                  <span>Renda Chantilly</span>
+                  <span>Organza de Seda</span>
+                  <span>Edição Numerada</span>
+                </div>
+              </article>
+
+              <article class="atelier-chapter" id="dressChapter3" style="opacity: 0;">
+                <span class="chapter-index">03 / Vestido Solenne</span>
+                <h2>Leveza absoluta do altar à <em>última música.</em></h2>
+                <p>Modelagem minimalista com costas nuas e cauda removível invisível para você celebrar com conforto e elegância impecável.</p>
+                <div class="chapter-specs">
+                  <span>Crepe Georgette</span>
+                  <span>Cauda Removível</span>
+                  <span>Ajuste Perfeito</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="atelier-progress-row">
+              <div class="atelier-progress-track">
+                <div class="atelier-progress-fill" id="atelierProgress"></div>
+              </div>
+              <span class="atelier-progress-label">Peças</span>
+              <button class="atelier-step-btn is-active" type="button" data-dress-step="0">01</button>
+              <button class="atelier-step-btn" type="button" data-dress-step="0.5">02</button>
+              <button class="atelier-step-btn" type="button" data-dress-step="1">03</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSARELA INFINITA — VITRINE DOS 10 VESTIDOS -->
+    <section class="runway-section" id="passarela">
+      <div class="container">
+        <div class="runway-header">
+          <div>
+            <span class="eyebrow">Acervo Sonhos de Noiva</span>
+            <h2 class="serif-title">Passarela em <em>movimento.</em></h2>
+          </div>
+          <p class="runway-hint">
+            Dez silhuetas autorais em desfile contínuo. Passe o cursor para desacelerar ou toque em qualquer peça para agendar sua prova.
+          </p>
+        </div>
+      </div>
+
+      <div class="runway-viewport" id="runwayViewport">
+        <div class="runway-track" id="runwayTrack"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DOS VÉUS — LOOKBOOK INTELIGENTE DE 10 VÉUS -->
+    <section class="veils-section" id="veus">
+      <div class="container">
+        <div class="veils-grid" id="veilsLookbook">
+          <div class="veils-editorial-col">
+            <span class="eyebrow">Véus &amp; Acabamentos</span>
+            <h2 class="serif-title veils-heading">Leveza que <em>flutua</em> no ar.</h2>
+            <p class="veils-desc">
+              Tecidos importados cortados a laser e finalizados à mão para emoldurar o rosto e a cauda sem pesar na silhueta.
+            </p>
+
+            <div class="veil-filter-row" id="veilFilters" role="tablist" aria-label="Filtrar véus por estilo">
+              <button class="veil-filter-btn is-active" type="button" data-veil-filter="all">Todos (10)</button>
+              <button class="veil-filter-btn" type="button" data-veil-filter="Catedral">Catedral</button>
+              <button class="veil-filter-btn" type="button" data-veil-filter="Mantilha">Mantilha</button>
+              <button class="veil-filter-btn" type="button" data-veil-filter="Minimalista">Minimalista</button>
+            </div>
+
+            <div class="veil-active-dossier">
+              <div class="veil-dossier-top">
+                <div class="veil-counter-group">
+                  <span class="veil-counter" id="veilCounter">01 / 10</span>
+                  <span class="veil-style-tag" id="veilStyleTag">Catedral</span>
+                </div>
+
+                <div class="veil-nav-arrows">
+                  <button class="veil-nav-btn" type="button" id="veilPrevBtn" aria-label="Véu anterior">←</button>
+                  <button class="veil-nav-btn" type="button" id="veilNextBtn" aria-label="Próximo véu">→</button>
+                </div>
+              </div>
+
+              <h3 class="veil-active-title" id="veilActiveTitle">Véu Catedral Lumière</h3>
+              <p class="veil-active-desc" id="veilActiveDesc">
+                Transparência etérea em tule francês de seda pura, desenhado para acompanhar a brisa da cerimônia.
+              </p>
+
+              <div class="veil-active-specs" id="veilActiveSpecs">
+                <span>4,2 metros</span>
+                <span>Tule Francês</span>
+                <span>Pente em Ródio</span>
+              </div>
+
+              <div class="veil-progress-track">
+                <div class="veil-progress-fill" id="veilProgressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="veils-showcase-col">
+            <div class="veil-visual-stage" id="veilStage">
+              <div class="veil-photo" id="veilPhotoA">
+                <img src="noivas-veu-1.jpg" alt="Véu Catedral Lumière" />
+              </div>
+              <div class="veil-photo is-hidden" id="veilPhotoB">
+                <img src="noivas-veu-2.jpg" alt="Mantilha Borda Chantilly" />
+              </div>
+
+              <div class="veil-glass-pill">
+                <strong id="veilPillTitle">Véu Catedral Lumière</strong>
+                <span id="veilPillSpec">4,2m • Pente invisível banhado a ródio</span>
+              </div>
+            </div>
+
+            <div class="veil-thumbs-wrap">
+              <div class="veil-thumbs-track" id="veilThumbsTrack" aria-label="Galeria de véus"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATMOSFERA — SUA FOTO DA MESA LINDA EM PARALLAX FULL-WIDTH -->
+    <section class="atmosphere-section" id="atmosfera">
+      <div class="atmosphere-bg">
+        <picture>
+          <source media="(min-width: 901px)" srcset="noivas-mesa-desktop.jpg" />
+          <img src="noivas-mesa.jpg" id="atmosphereImg" alt="Mesa de recepção iluminada por flores e velas" />
+        </picture>
+      </div>
+      <div class="atmosphere-scrim"></div>
+
+      <div class="container">
+        <div class="atmosphere-content">
+          <span class="eyebrow" style="color: var(--champagne-light);">Curadoria Completa</span>
+          <h2 class="serif-title">Peças pensadas para a <em>luz real</em> da sua festa.</h2>
+          <p>
+            Da textura da seda sob o pôr do sol ao brilho das velas na recepção, cada criação do atelier é provada considerando o cenário e o clima da sua celebração.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- O RITUAL DO ATELIER (SEM CARDS, LINHA APPLE) -->
+    <section class="ritual-section" id="ritual">
+      <div class="container">
+        <div class="ritual-head">
+          <div>
+            <span class="eyebrow">Experiência Sob Medida</span>
+            <h2 class="serif-title">Como nasce a sua <em>peça única.</em></h2>
+          </div>
+          <p style="max-width: 340px; color: var(--ink-muted); font-size: 0.84rem; line-height: 1.55; font-weight: 300;">
+            Atendimento privativo com porta fechada para você viver cada escolha com calma.
+          </p>
+        </div>
+
+        <div class="ritual-grid">
+          <div class="ritual-step">
+            <div class="ritual-step-head">
+              <span class="ritual-num">01.</span>
+              <h3>Curadoria de Silhueta</h3>
+            </div>
+            <p>Selecionamos tecidos e cortes que valorizam seu movimento conforme o local e a luz da cerimônia.</p>
+          </div>
+
+          <div class="ritual-step">
+            <div class="ritual-step-head">
+              <span class="ritual-num">02.</span>
+              <h3>Provas em Luz Natural</h3>
+            </div>
+            <p>Cada peça é provada com véus e acessórios em nosso salão envidraçado para fidelidade real de cor.</p>
+          </div>
+
+          <div class="ritual-step">
+            <div class="ritual-step-head">
+              <span class="ritual-num">03.</span>
+              <h3>Modelagem &amp; Entrega</h3>
+            </div>
+            <p>Ajustes milimétricos até a véspera com vaporização artística e embalagem de preservação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL EDITORIAL -->
+    <section class="cta-banner" id="ctaBanner">
+      <div class="cta-aura" id="ctaAura"></div>
+      <div class="container cta-banner-inner">
+        <span class="eyebrow">Atendimento com Hora Marcada</span>
+        <h2 class="serif-title">Viva uma prova <em> no atelier.</em></h2>
+        <p>
+          Reserve seu horário exclusivo com nossas estilistas e receba o lookbook completo da nova coleção.
+        </p>
+        <div class="cta-buttons-row">
+          <button class="btn-champagne" type="button" data-open-visit>
+            Solicitar Horário Exclusivo
+            <span aria-hidden="true">↗</span>
+          </button>
+          <button class="btn-glass-dark" type="button" data-open-visit>
+            Receber Lookbook PDF
+          </button>
+        </div>
+
+        <div class="cta-meta-strip">
+          <span>Jardins • São Paulo</span>
+          <span class="cta-meta-dot" aria-hidden="true"></span>
+          <span>Porta Fechada</span>
+          <span class="cta-meta-dot" aria-hidden="true"></span>
+          <span>Curadoria de 1h30</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER EDITORIAL -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Sonhos de Noiva</div>
+          <p style="margin-top: 12px; max-width: 280px; font-weight: 300;">
+            Alta-costura autoral, véus em tule francês e curadoria exclusiva para noivas contemporâneas.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#colecao-3d">Coleção 3D</a></li>
+            <li><a href="#veus">Véus &amp; Rendas</a></li>
+            <li><a href="#atmosfera">Atmosfera</a></li>
+            <li><a href="#depoimentos">Histórias</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atelier</h4>
+          <ul>
+            <li>Jardins • São Paulo</li>
+            <li>Terça a Sábado, 10h – 19h</li>
+            <li>Somente com hora marcada</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Concierge</h4>
+          <ul>
+            <li><a href="javascript:void(0)" data-open-visit>Agendar Prova ↗</a></li>
+            <li><a href="javascript:void(0)" data-open-visit>Catálogo 2025 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© Sonhos de Noiva</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL GLASSMORPHISM ESTILO APPLE -->
+  <div class="modal-backdrop" id="visitModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" id="closeVisitModal" aria-label="Fechar janela">✕</button>
+      <span class="eyebrow">Concierge Bridal</span>
+      <h3 id="modalTitle">Agendar Prova</h3>
+      <p style="margin-top: 8px; font-size: 0.9rem; color: var(--ink-muted);">
+        Preencha seus dados para receber a confirmação de horário e o lookbook digital da coleção.
+      </p>
+
+      <form class="form-grid" id="visitForm">
+        <input class="form-input" type="text" placeholder="Nome da noiva" required />
+        <input class="form-input" type="tel" placeholder="WhatsApp com DDD" required />
+        <input class="form-input" type="text" placeholder="Data prevista do casamento (ex: Outubro 2026)" />
+        <button class="btn-light-luxury" type="submit" style="background: var(--olive-deep); color: #FAF8F5; justify-content: center; margin-top: 6px;">
+          Confirmar Solicitação
+        </button>
+      </form>
+
+      <div id="visitSuccess" style="display: none; margin-top: 24px; padding: 20px; border-radius: 16px; background: var(--bg-warm);">
+        <strong style="font-family: var(--font-serif); font-size: 1.4rem; display: block; color: var(--olive-deep);">Solicitação recebida com carinho.</strong>
+        <p style="margin-top: 6px; font-size: 0.88rem; color: var(--ink-muted);">
+          Nossa equipe de concierge entrará em contato via WhatsApp em breve para confirmar seu atendimento privado.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIBLIOTECAS DE ANIMAÇÃO (GSAP + SCROLLTRIGGER + LENIS SMOOTH SCROLL) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* ======================================================================
+         1. LENIS SMOOTH SCROLL (FLUIDEZ TIPO APPLE)
+         ====================================================================== */
+      const lenis = new Lenis({
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+
+      lenis.on("scroll", ScrollTrigger.update);
+
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      // Navegação suave pelos links internos
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          const targetId = anchor.getAttribute("href");
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            lenis.scrollTo(targetEl, { offset: -20 });
+          }
+        });
+      });
+
+      // Efeito na navbar ao rolar
+      const navbar = document.getElementById("mainNavbar");
+      const navHamburger = document.getElementById("navHamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      const closeMobileMenu = () => {
+        if (!navHamburger || !mobileMenu) return;
+        navHamburger.classList.remove("is-open");
+        navHamburger.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.remove("is-open");
+        mobileMenu.setAttribute("aria-hidden", "true");
+      };
+
+      if (navHamburger && mobileMenu) {
+        navHamburger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !mobileMenu.classList.contains("is-open");
+          navHamburger.classList.toggle("is-open", willOpen);
+          navHamburger.setAttribute("aria-expanded", String(willOpen));
+          mobileMenu.classList.toggle("is-open", willOpen);
+          mobileMenu.setAttribute("aria-hidden", String(!willOpen));
+        });
+
+        mobileMenu.querySelectorAll("a, [data-open-visit]").forEach((item) => {
+          item.addEventListener("click", closeMobileMenu);
+        });
+
+        document.addEventListener("click", (e) => {
+          if (
+            mobileMenu.classList.contains("is-open") &&
+            !mobileMenu.contains(e.target) &&
+            !navHamburger.contains(e.target)
+          ) {
+            closeMobileMenu();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && mobileMenu.classList.contains("is-open")) {
+            closeMobileMenu();
+          }
+        });
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add("is-scrolled");
+        } else {
+          navbar.classList.remove("is-scrolled");
+        }
+        if (mobileMenu && mobileMenu.classList.contains("is-open")) {
+          closeMobileMenu();
+        }
+      });
+
+      /* ======================================================================
+         2. ENTRADA DO HERO + PARALLAX SUTIL NO FUNDO
+         ====================================================================== */
+      gsap.from(".hero-line > span", {
+        yPercent: 115,
+        duration: 1.15,
+        stagger: 0.14,
+        ease: "power4.out",
+        delay: 0.1
+      });
+
+      gsap.from(".hero-tagline-row, .hero-right-col, .hero-glass-meta", {
+        y: 28,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power3.out",
+        delay: 0.35
+      });
+
+      gsap.to(".hero-full-grid", {
+        y: -16,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".hero-full",
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        }
+      });
+
+      /* ======================================================================
+         3. PALCO 3D APPLE — ATIVO APENAS QUANDO O MOUSE ROLA DENTRO DA ÁREA
+         ====================================================================== */
+      const dressZone = document.getElementById("dressZone");
+      const dressFrame = document.getElementById("dressFrame3D");
+      const dressTag = document.getElementById("dressTag");
+      const stepButtons = document.querySelectorAll("[data-dress-step]");
+
+      gsap.set(dressFrame, {
+        rotateY: -12,
+        rotateX: 5,
+        scale: 0.96
+      });
+
+      const stageTL = gsap.timeline({ paused: true });
+
+      // Barra de progresso contínua
+      stageTL.to("#atelierProgress", { scaleX: 1, ease: "none", duration: 2 }, 0);
+
+      // Primeira metade (0 -> 1): Gira pra direita e revela Vestido 02
+      stageTL.to(dressFrame, {
+        rotateY: 14,
+        rotateX: -4,
+        scale: 1,
+        duration: 1,
+        ease: "power1.inOut"
+      }, 0);
+
+      stageTL.to("#dressLayer1", { opacity: 0, scale: 1.05, duration: 0.45 }, 0.35);
+      stageTL.to("#dressLayer2", { opacity: 1, duration: 0.45 }, 0.4);
+      stageTL.to("#dressChapter1", { opacity: 0, y: -20, duration: 0.35 }, 0.3);
+      stageTL.fromTo("#dressChapter2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4 }, 0.5);
+
+      // Segunda metade (1 -> 2): Gira suave pro outro lado e revela Vestido 03
+      stageTL.to(dressFrame, {
+        rotateY: -6,
+        rotateX: 2,
+        scale: 1,
+        duration: 1,
+        ease: "power1.inOut"
+      }, 1);
+
+      stageTL.to("#dressLayer2", { opacity: 0, scale: 1.05, duration: 0.45 }, 1.35);
+      stageTL.to("#dressLayer3", { opacity: 1, duration: 0.45 }, 1.4);
+      stageTL.to("#dressChapter2", { opacity: 0, y: -20, duration: 0.35 }, 1.3);
+      stageTL.fromTo("#dressChapter3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.4 }, 1.5);
+
+      let targetDressProgress = 0;
+      const dressProxy = { val: 0 };
+
+      const updateDressUI = (p) => {
+        let activeIdx = 0;
+        if (p < 0.34) {
+          dressTag.textContent = "Peça 01 • Role aqui para girar ↕";
+          activeIdx = 0;
+        } else if (p < 0.72) {
+          dressTag.textContent = "Peça 02 • Vestido Céleste ↕";
+          activeIdx = 1;
+        } else {
+          dressTag.textContent = "Peça 03 • Vestido Solenne ↕";
+          activeIdx = 2;
+        }
+        stepButtons.forEach((btn, i) => {
+          btn.classList.toggle("is-active", i === activeIdx);
+        });
+      };
+
+      const animateDressTo = (nextProgress) => {
+        targetDressProgress = Math.max(0, Math.min(1, nextProgress));
+        gsap.to(dressProxy, {
+          val: targetDressProgress,
+          duration: 0.45,
+          ease: "power2.out",
+          overwrite: true,
+          onUpdate: () => {
+            stageTL.progress(dressProxy.val);
+            updateDressUI(dressProxy.val);
+          }
+        });
+      };
+
+      // Intercepta o scroll dentro da área do vestido e libera nos extremos (01 e 03)
+      if (dressZone) {
+        dressZone.addEventListener("wheel", (e) => {
+          const goingUpAtStart = targetDressProgress <= 0.001 && e.deltaY < 0;
+          const goingDownAtEnd = targetDressProgress >= 0.999 && e.deltaY > 0;
+
+          if (goingUpAtStart || goingDownAtEnd) {
+            return;
+          }
+
+          e.preventDefault();
+          e.stopPropagation();
+          animateDressTo(targetDressProgress + e.deltaY * 0.0011);
+        }, { passive: false });
+      }
+
+      // Clique nos botões 01 / 02 / 03 (funciona no desktop e no celular!)
+      stepButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = parseFloat(btn.getAttribute("data-dress-step"));
+          animateDressTo(val);
+        });
+      });
+
+      /* ======================================================================
+         3B. PASSARELA INFINITA — VITRINE DOS 10 VESTIDOS
+         ====================================================================== */
+      // Edite aqui os nomes e tecidos dos 10 vestidos (noivas-colecao-1.jpg até noivas-colecao-10.jpg)
+      const runwayCatalog = [
+        { id: 1, src: "noivas-colecao-1.jpg", name: "Vestido Éclat", fabric: "Zibeline de Seda" },
+        { id: 2, src: "noivas-colecao-2.jpg", name: "Vestido Sérénité", fabric: "Crepe Georgette" },
+        { id: 3, src: "noivas-colecao-3.jpg", name: "Vestido Aurelia", fabric: "Renda Chantilly" },
+        { id: 4, src: "noivas-colecao-4.jpg", name: "Vestido Mirage", fabric: "Organza Italiana" },
+        { id: 5, src: "noivas-colecao-5.jpg", name: "Vestido Floréal", fabric: "Tule Bordado" },
+        { id: 6, src: "noivas-colecao-6.jpg", name: "Vestido Vivienne", fabric: "Cetim Duchesse" },
+        { id: 7, src: "noivas-colecao-7.jpg", name: "Vestido Étoile", fabric: "Musseline de Seda" },
+        { id: 8, src: "noivas-colecao-8.jpg", name: "Vestido Bohème", fabric: "Guipir Botânico" },
+        { id: 9, src: "noivas-colecao-9.jpg", name: "Vestido Palais", fabric: "Mikado Estruturado" },
+        { id: 10, src: "noivas-colecao-10.jpg", name: "Vestido Valentino", fabric: "Tule & Pérolas" }
+      ];
+
+      const runwayViewport = document.getElementById("runwayViewport");
+      const runwayTrack = document.getElementById("runwayTrack");
+
+      if (runwayViewport && runwayTrack) {
+        const buildRunwayGroup = (isClone = false) => {
+          const group = document.createElement("div");
+          group.className = "runway-group";
+          if (isClone) group.setAttribute("aria-hidden", "true");
+
+          runwayCatalog.forEach((dress) => {
+            const card = document.createElement("article");
+            card.className = "runway-item";
+            card.innerHTML = `
+              <img src="${dress.src}" alt="${dress.name} — ${dress.fabric}" loading="eager" decoding="async" />
+              <div class="runway-caption">
+                <span class="runway-num">${String(dress.id).padStart(2, "0")}</span>
+                <span class="runway-name">${dress.name}</span>
+                <span class="runway-fabric">${dress.fabric}</span>
+              </div>
+            `;
+            card.addEventListener("click", () => {
+              const triggerBtn = document.querySelector("[data-open-visit]");
+              if (triggerBtn) triggerBtn.click();
+            });
+            group.appendChild(card);
+          });
+
+          return group;
+        };
+
+        runwayTrack.appendChild(buildRunwayGroup(false));
+        runwayTrack.appendChild(buildRunwayGroup(true));
+
+        const runwayTween = gsap.to(runwayTrack, {
+          xPercent: -50,
+          duration: 54,
+          ease: "none",
+          repeat: -1,
+          paused: true
+        });
+
+        const setRunwaySpeed = (speed) => {
+          gsap.to(runwayTween, {
+            timeScale: speed,
+            duration: 0.65,
+            ease: "power2.out",
+            overwrite: "auto"
+          });
+        };
+
+        runwayViewport.addEventListener("mouseenter", () => setRunwaySpeed(0.15));
+        runwayViewport.addEventListener("mouseleave", () => setRunwaySpeed(1));
+        runwayViewport.addEventListener("touchstart", () => setRunwaySpeed(0.15), { passive: true });
+        runwayViewport.addEventListener("touchend", () => setRunwaySpeed(1), { passive: true });
+
+        ScrollTrigger.create({
+          trigger: "#passarela",
+          start: "top bottom",
+          end: "bottom top",
+          onEnter: () => runwayTween.play(),
+          onEnterBack: () => runwayTween.play(),
+          onLeave: () => runwayTween.pause(),
+          onLeaveBack: () => runwayTween.pause()
+        });
+      }
+
+      /* ======================================================================
+         4. SEÇÃO DOS VÉUS — LOOKBOOK INTELIGENTE DE 10 VÉUS
+         ====================================================================== */
+      // Edite aqui os nomes, estilos e detalhes dos 10 véus (noivas-veu-1.jpg até noivas-veu-10.jpg)
+      const veilsCatalog = [
+        {
+          id: 1,
+          src: "noivas-veu-1.jpg",
+          style: "Catedral",
+          title: "Véu Catedral Lumière",
+          desc: "Transparência etérea em tule francês de seda pura, desenhado para acompanhar a brisa da cerimônia.",
+          specs: ["4,2 metros", "Tule Francês", "Pente em Ródio"],
+          pillSpec: "4,2m • Pente invisível banhado a ródio"
+        },
+        {
+          id: 2,
+          src: "noivas-veu-2.jpg",
+          style: "Mantilha",
+          title: "Mantilha Borda Chantilly",
+          desc: "Renda francesa aplicada à mão em toda a moldura do rosto com desenho botânico delicado.",
+          specs: ["3,0 metros", "Renda Chantilly", "Aplicação Manual"],
+          pillSpec: "3,0m • Aplicação botânica feita à mão"
+        },
+        {
+          id: 3,
+          src: "noivas-veu-3.jpg",
+          style: "Minimalista",
+          title: "Véu Etéreo Seda Pura",
+          desc: "Corte limpo a laser sem costuras laterais para iluminar vestidos lisos ou com costas nuas.",
+          specs: ["2,8 metros", "Tule de Seda", "Corte a Laser"],
+          pillSpec: "2,8m • Caimento fluido sem peso"
+        },
+        {
+          id: 4,
+          src: "noivas-veu-4.jpg",
+          style: "Catedral",
+          title: "Véu Real Imperial",
+          desc: "Cauda monumental em tule ilusão que desaparece na luz do pôr do sol e alonga a entrada no altar.",
+          specs: ["5,0 metros", "Tule Ilusão", "Cauda Escultural"],
+          pillSpec: "5,0m • Cauda catedral de alta presença"
+        },
+        {
+          id: 5,
+          src: "noivas-veu-5.jpg",
+          style: "Mantilha",
+          title: "Mantilha Jardim Botânico",
+          desc: "Folhagens orgânicas bordadas em relevo sutil para cerimônias ao ar livre e jardins históricos.",
+          specs: ["3,2 metros", "Renda Guipir Fina", "Folhagens Bordadas"],
+          pillSpec: "3,2m • Bordado orgânico artesanal"
+        },
+        {
+          id: 6,
+          src: "noivas-veu-6.jpg",
+          style: "Minimalista",
+          title: "Véu Ponta de Dedo",
+          desc: "Comprimento versátil até a altura das mãos, ideal para cerimônias diurnas e movimentação leve.",
+          specs: ["1,4 metro", "Tule Inglês", "Leveza Diurna"],
+          pillSpec: "1,4m • Comprimento ponta de dedo"
+        },
+        {
+          id: 7,
+          src: "noivas-veu-7.jpg",
+          style: "Catedral",
+          title: "Véu Horizonte Dourado",
+          desc: "Organza cristal de trama finíssima com reflexo acetinado que capta a luz dourada do fim de tarde.",
+          specs: ["4,0 metros", "Organza Cristal", "Brilho Sutil"],
+          pillSpec: "4,0m • Luminosidade acetinada natural"
+        },
+        {
+          id: 8,
+          src: "noivas-veu-8.jpg",
+          style: "Mantilha",
+          title: "Mantilha Madri Clássica",
+          desc: "Contorno contínuo em renda francesa tradicional com caimento nobre sobre os ombros e braços.",
+          specs: ["3,5 metros", "Renda Francesa", "Contorno Contínuo"],
+          pillSpec: "3,5m • Tradição em renda francesa"
+        },
+        {
+          id: 9,
+          src: "noivas-veu-9.jpg",
+          style: "Minimalista",
+          title: "Véu Nuvem Minimal",
+          desc: "Tule ultra-fino praticamente invisível à distância, criando uma aura suave ao redor do penteado.",
+          specs: ["2,5 metros", "Tule Ultra-Fino", "Sem Costura"],
+          pillSpec: "2,5m • Acabamento fio invisível"
+        },
+        {
+          id: 10,
+          src: "noivas-veu-10.jpg",
+          style: "Catedral",
+          title: "Véu Aurora Boreal",
+          desc: "Micro-pérolas esparsas aplicadas uma a uma sobre tule francês para cintilar com sutileza ao caminhar.",
+          specs: ["4,5 metros", "Tule Francês", "Micro-Pérolas"],
+          pillSpec: "4,5m • Micro-pérolas aplicadas à mão"
+        }
+      ];
+
+      const veilsLookbook = document.getElementById("veilsLookbook");
+      const veilFilterBtns = document.querySelectorAll("[data-veil-filter]");
+      const veilCounter = document.getElementById("veilCounter");
+      const veilStyleTag = document.getElementById("veilStyleTag");
+      const veilActiveTitle = document.getElementById("veilActiveTitle");
+      const veilActiveDesc = document.getElementById("veilActiveDesc");
+      const veilActiveSpecs = document.getElementById("veilActiveSpecs");
+      const veilProgressFill = document.getElementById("veilProgressFill");
+      const veilPrevBtn = document.getElementById("veilPrevBtn");
+      const veilNextBtn = document.getElementById("veilNextBtn");
+      const veilStage = document.getElementById("veilStage");
+      const veilPhotoA = document.getElementById("veilPhotoA");
+      const veilPhotoB = document.getElementById("veilPhotoB");
+      const veilPillTitle = document.getElementById("veilPillTitle");
+      const veilPillSpec = document.getElementById("veilPillSpec");
+      const veilThumbsTrack = document.getElementById("veilThumbsTrack");
+
+      if (veilsLookbook && veilPhotoA && veilPhotoB && veilThumbsTrack) {
+        let filteredVeils = [...veilsCatalog];
+        let activeVeilIndex = 0;
+        let isBufferAActive = true;
+        let isVeilHovered = false;
+        let isVeilInView = false;
+        let veilSwitchToken = 0;
+        let veilProgressTween = null;
+
+        const padTwo = (n) => String(n).padStart(2, "0");
+
+        const startVeilAutoTimer = () => {
+          if (veilProgressTween) veilProgressTween.kill();
+          veilProgressTween = gsap.fromTo(
+            veilProgressFill,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 4.8,
+              ease: "none",
+              onComplete: () => {
+                showVeil((activeVeilIndex + 1) % filteredVeils.length);
+              }
+            }
+          );
+          if (isVeilHovered || !isVeilInView) {
+            veilProgressTween.pause();
+          }
+        };
+
+        const renderVeilThumbs = () => {
+          veilThumbsTrack.innerHTML = "";
+          filteredVeils.forEach((veil, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "veil-thumb" + (idx === activeVeilIndex ? " is-active" : "");
+            btn.setAttribute("aria-label", `${veil.title}`);
+            btn.innerHTML = `<img src="${veil.src}" alt="${veil.title}" /><span class="veil-thumb-num">${padTwo(veil.id)}</span>`;
+            btn.addEventListener("click", () => showVeil(idx));
+            veilThumbsTrack.appendChild(btn);
+          });
+        };
+
+        const syncActiveThumb = () => {
+          const thumbs = veilThumbsTrack.querySelectorAll(".veil-thumb");
+          thumbs.forEach((thumb, idx) => {
+            const isCurrent = idx === activeVeilIndex;
+            thumb.classList.toggle("is-active", isCurrent);
+            if (isCurrent) {
+              const targetLeft = thumb.offsetLeft - veilThumbsTrack.clientWidth / 2 + thumb.offsetWidth / 2;
+              veilThumbsTrack.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+            }
+          });
+        };
+
+        const swapVeilStagePhoto = (veil, immediate = false) => {
+          const token = ++veilSwitchToken;
+          const activeLayer = isBufferAActive ? veilPhotoA : veilPhotoB;
+          const nextLayer = isBufferAActive ? veilPhotoB : veilPhotoA;
+          const targetLayer = immediate ? activeLayer : nextLayer;
+          const targetImg = targetLayer.querySelector("img");
+
+          const revealTarget = () => {
+            if (token !== veilSwitchToken) return;
+            if (!immediate) {
+              nextLayer.classList.remove("is-hidden");
+              activeLayer.classList.add("is-hidden");
+              isBufferAActive = !isBufferAActive;
+            }
+          };
+
+          targetImg.alt = veil.title;
+          if (targetImg.getAttribute("src") !== veil.src) {
+            targetImg.src = veil.src;
+          }
+
+          if (targetImg.complete) {
+            revealTarget();
+          } else {
+            targetImg.addEventListener("load", revealTarget, { once: true });
+            targetImg.addEventListener("error", revealTarget, { once: true });
+          }
+        };
+
+        const showVeil = (idx, { immediate = false } = {}) => {
+          activeVeilIndex = idx;
+          const veil = filteredVeils[activeVeilIndex];
+          if (!veil) return;
+
+          veilCounter.textContent = `${padTwo(activeVeilIndex + 1)} / ${padTwo(filteredVeils.length)}`;
+          veilStyleTag.textContent = veil.style;
+          veilActiveTitle.textContent = veil.title;
+          veilActiveDesc.textContent = veil.desc;
+          veilActiveSpecs.innerHTML = veil.specs.map((item) => `<span>${item}</span>`).join("");
+          veilPillTitle.textContent = veil.title;
+          veilPillSpec.textContent = veil.pillSpec;
+
+          swapVeilStagePhoto(veil, immediate);
+          syncActiveThumb();
+          startVeilAutoTimer();
+        };
+
+        veilFilterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-veil-filter");
+            veilFilterBtns.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+
+            filteredVeils = filter === "all"
+              ? [...veilsCatalog]
+              : veilsCatalog.filter((v) => v.style === filter);
+
+            activeVeilIndex = 0;
+            renderVeilThumbs();
+            showVeil(0);
+          });
+        });
+
+        veilPrevBtn.addEventListener("click", () => {
+          const prevIdx = (activeVeilIndex - 1 + filteredVeils.length) % filteredVeils.length;
+          showVeil(prevIdx);
+        });
+
+        veilNextBtn.addEventListener("click", () => {
+          const nextIdx = (activeVeilIndex + 1) % filteredVeils.length;
+          showVeil(nextIdx);
+        });
+
+        // Pausa ao passar o mouse na vitrine e retoma ao sair
+        veilsLookbook.addEventListener("mouseenter", () => {
+          isVeilHovered = true;
+          if (veilProgressTween) veilProgressTween.pause();
+        });
+
+        veilsLookbook.addEventListener("mouseleave", () => {
+          isVeilHovered = false;
+          if (veilProgressTween && isVeilInView) veilProgressTween.resume();
+        });
+
+        // Swipe horizontal no celular
+        let touchStartX = 0;
+        veilStage.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        veilStage.addEventListener("touchend", (e) => {
+          const diffX = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(diffX) > 42) {
+            if (diffX < 0) {
+              showVeil((activeVeilIndex + 1) % filteredVeils.length);
+            } else {
+              showVeil((activeVeilIndex - 1 + filteredVeils.length) % filteredVeils.length);
+            }
+          }
+        }, { passive: true });
+
+        // Só roda o auto-desfile quando a seção está visível na tela
+        ScrollTrigger.create({
+          trigger: "#veus",
+          start: "top 80%",
+          end: "bottom 20%",
+          onEnter: () => {
+            isVeilInView = true;
+            if (!isVeilHovered && veilProgressTween) veilProgressTween.resume();
+          },
+          onEnterBack: () => {
+            isVeilInView = true;
+            if (!isVeilHovered && veilProgressTween) veilProgressTween.resume();
+          },
+          onLeave: () => {
+            isVeilInView = false;
+            if (veilProgressTween) veilProgressTween.pause();
+          },
+          onLeaveBack: () => {
+            isVeilInView = false;
+            if (veilProgressTween) veilProgressTween.pause();
+          }
+        });
+
+        renderVeilThumbs();
+        showVeil(0, { immediate: true });
+      }
+
+      /* ======================================================================
+         5. PARALLAX DA MESA + REVEAL EDITORIAL
+         ====================================================================== */
+      gsap.fromTo("#atmosphereImg",
+        { yPercent: -10 },
+        {
+          yPercent: 10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#atmosfera",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+          }
+        }
+      );
+
+      // Troca interativa dos depoimentos
+      const quoteTabs = document.querySelectorAll(".quote-tab-btn");
+      const quoteItems = document.querySelectorAll(".quote-item");
+
+      quoteTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.getAttribute("data-quote-target");
+          quoteTabs.forEach((t) => t.classList.remove("is-active"));
+          tab.classList.add("is-active");
+
+          quoteItems.forEach((item) => {
+            if (item.getAttribute("data-quote-item") === target) {
+              item.classList.add("is-active");
+            } else {
+              item.classList.remove("is-active");
+            }
+          });
+        });
+      });
+
+      // Iluminação progressiva dos passos do Ritual do Atelier
+      gsap.from(".ritual-step", {
+        y: 26,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.16,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".ritual-grid",
+          start: "top 80%",
+          onEnter: () => {
+            document.querySelectorAll(".ritual-step").forEach((step, idx) => {
+              setTimeout(() => step.classList.add("is-lit"), idx * 220);
+            });
+          }
+        }
+      });
+
+      // Aura dourada interativa seguindo o cursor no CTA final
+      const ctaBanner = document.getElementById("ctaBanner");
+      const ctaAura = document.getElementById("ctaAura");
+
+      if (ctaBanner && ctaAura) {
+        ctaBanner.addEventListener("mousemove", (e) => {
+          const rect = ctaBanner.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          ctaAura.style.left = `${x}px`;
+          ctaAura.style.top = `${y}px`;
+        });
+      }
+
+      /* ======================================================================
+         6. MODAL DE PROVA PRIVADA
+         ====================================================================== */
+      const visitModal = document.getElementById("visitModal");
+      const closeVisitModal = document.getElementById("closeVisitModal");
+      const visitForm = document.getElementById("visitForm");
+      const visitSuccess = document.getElementById("visitSuccess");
+
+      const modalPanel = visitModal.querySelector(".modal-panel");
+
+      const preventBackdropScroll = (e) => {
+        if (!visitModal.classList.contains("is-open")) return;
+        if (!modalPanel || !modalPanel.contains(e.target) || modalPanel.scrollHeight <= modalPanel.clientHeight) {
+          e.preventDefault();
+        }
+      };
+
+      visitModal.addEventListener("wheel", preventBackdropScroll, { passive: false });
+      visitModal.addEventListener("touchmove", preventBackdropScroll, { passive: false });
+
+      const openModal = () => {
+        visitModal.classList.add("is-open");
+        visitModal.setAttribute("aria-hidden", "false");
+        lenis.stop();
+      };
+
+      const closeModal = () => {
+        visitModal.classList.remove("is-open");
+        visitModal.setAttribute("aria-hidden", "true");
+        lenis.start();
+      };
+
+      document.querySelectorAll("[data-open-visit]").forEach((btn) => {
+        btn.addEventListener("click", openModal);
+      });
+
+      closeVisitModal.addEventListener("click", closeModal);
+      visitModal.addEventListener("click", (e) => {
+        if (e.target === visitModal) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && visitModal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      visitForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        visitForm.style.display = "none";
+        visitSuccess.style.display = "block";
+      });
+
+      window.addEventListener("load", () => {
+        ScrollTrigger.refresh();
+      });
+    });
+  </script>
+</body>
+</html>
