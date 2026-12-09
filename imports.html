@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Imports | Camisas de Time e Sneakers</title>
+    <title>IMPORTS® — Curated Streetwear & Sneakers</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,13 +12,17 @@
             theme: {
                 extend: {
                     colors: {
-                        brandRed: '#E50914',
-                        brandDark: '#111111',
-                        brandLight: '#f4f4f5'
+                        obsidian: '#0D0D0D',
+                        charcoal: '#1A1A1A',
+                        alabaster: '#F7F6F3',
+                        stoneBg: '#ECEAE4',
+                        muted: '#6E6D6A',
+                        accent: '#B84A39',
                     },
                     fontFamily: {
-                        sans:['Montserrat', 'sans-serif'],
-                        display:['Oswald', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     }
                 }
             }
@@ -26,509 +30,1299 @@
     </script>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome (Ícones) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #f4f4f5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F7F6F3;
+            color: #0D0D0D;
             -webkit-tap-highlight-color: transparent;
-            padding-bottom: 70px; /* Espaço para a barra inferior no mobile */
         }
-        @media (min-width: 768px) {
-            body { padding-bottom: 0; }
+        @media (max-width: 767px) {
+            body { padding-bottom: 72px; }
         }
-        h1, h2, h3, .font-display { font-family: 'Oswald', sans-serif; }
 
-        /* Esconder barra de rolagem mas manter funcionalidade */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Efeito imagens */
-        .product-img {
-            transition: transform 0.3s ease;
-            mix-blend-mode: multiply; /* Faz o fundo branco da imagem mesclar com o card */
+        /* Transições suaves para cards */
+        .product-card img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .product-card:hover .product-img { transform: scale(1.05); }
-
-        /* Animação Botão Comprar */
-        @keyframes pulse-red {
-            0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(229, 9, 20, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+        .product-card:hover img {
+            transform: scale(1.06);
         }
-        .btn-pulse { animation: pulse-red 2s infinite; }
 
-        /* Bottom Nav Mobile */
-        .bottom-nav {
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        /* Quick Add overlay no desktop */
+        .quick-actions {
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover .quick-actions {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Animação suave de entrada */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
-<body class="antialiased text-gray-800">
+<body class="antialiased selection:bg-obsidian selection:text-alabaster">
 
-    <!-- Top Bar -->
-    <div class="bg-brandDark text-white text-[10px] sm:text-xs text-center py-2 font-semibold tracking-wider px-2">
-        🔥 AQUECIMENTO COPA 26! FRETE GRÁTIS ACIMA DE R$ 199,90 🔥
+    <!-- Top Announcement Bar -->
+    <div class="bg-obsidian text-alabaster text-[10px] sm:text-xs py-2.5 px-4 text-center font-mono tracking-widest uppercase border-b border-white/10">
+        FRETE GRÁTIS ACIMA DE R$ 299 &nbsp;·&nbsp; <span class="text-stone-300">5% OFF NO PIX</span> &nbsp;·&nbsp; CURADORIA AUTÊNTICA
     </div>
 
-    <!-- Header Principal (Mobile First) -->
-    <header class="bg-brandRed text-white sticky top-0 z-50 shadow-md">
-        <div class="container mx-auto px-4 py-3">
-            <div class="flex justify-between items-center mb-3 md:mb-0 gap-4">
-                
-                <!-- Menu Hamburguer (Mobile) -->
-                <button class="md:hidden text-2xl">
-                    <i class="fa-solid fa-bars"></i>
+    <!-- Header Principal (Glassmorphism) -->
+    <header class="sticky top-0 z-40 bg-alabaster/85 backdrop-blur-md border-b border-black/10 transition-all">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
+            
+            <!-- Esquerda: Menu Mobile + Links Desktop -->
+            <div class="flex items-center gap-6 lg:gap-8">
+                <button id="mobileMenuBtn" class="lg:hidden text-xl p-1 hover:opacity-70 transition" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars-staggered"></i>
                 </button>
 
-                <!-- Logo -->
-                <a href="#" class="text-2xl md:text-3xl font-display font-bold italic tracking-wider flex items-center gap-2">
-                    <i class="fa-solid fa-earth-americas"></i>
-                    Imports
-                </a>
-
-                <!-- Ícones Direita (Desktop tem texto, mobile só ícone) -->
-                <div class="flex items-center gap-4 md:gap-6">
-                    <a href="#" class="hidden md:flex items-center gap-2 hover:text-gray-200">
-                        <i class="fa-regular fa-user text-xl"></i>
-                        <div class="text-sm leading-tight">
-                            <span class="block font-bold">Olá, Faça login</span>
-                        </div>
-                    </a>
-                    <a href="#" class="relative flex items-center hover:text-gray-200">
-                        <i class="fa-solid fa-cart-shopping text-2xl"></i>
-                        <span class="absolute -top-2 -right-2 bg-yellow-400 text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border border-brandRed">
-                            2
-                        </span>
-                    </a>
-                </div>
+                <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-obsidian/80">
+                    <a href="#colecoes" class="hover:text-obsidian transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-obsidian hover:after:w-full after:transition-all">Coleções</a>
+                    <a href="#catalogo" onclick="filterProducts('vestuario')" class="hover:text-obsidian transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-obsidian hover:after:w-full after:transition-all">Vestuário</a>
+                    <a href="#catalogo" onclick="filterProducts('sneakers')" class="hover:text-obsidian transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-obsidian hover:after:w-full after:transition-all">Sneakers</a>
+                    <a href="#catalogo" onclick="filterProducts('acessorios')" class="hover:text-obsidian transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-obsidian hover:after:w-full after:transition-all">Acessórios</a>
+                </nav>
             </div>
 
-            <!-- Barra de Pesquisa (Full width no mobile, integrada no desktop) -->
-            <div class="w-full relative mt-1 md:mt-0 md:absolute md:top-3 md:left-1/2 md:-translate-x-1/2 md:w-1/3">
-                <input type="text" placeholder="O que você procura?" class="w-full py-2 px-4 rounded-full text-black text-sm focus:outline-none focus:ring-2 focus:ring-black">
-                <button class="absolute right-3 top-2 text-gray-500">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+            <!-- Centro: Logo -->
+            <a href="#" class="font-display text-2xl md:text-3xl font-bold tracking-tighter uppercase flex items-center gap-1">
+                IMPORTS<span class="text-xs align-top font-mono font-normal">®</span>
+            </a>
+
+            <!-- Direita: Busca, Conta, Sacola -->
+            <div class="flex items-center gap-4 md:gap-6">
+                <button id="searchToggleBtn" class="text-lg hover:opacity-60 transition flex items-center gap-2" aria-label="Buscar">
+                    <i class="fa-solid fa-magnifying-glass text-base"></i>
+                    <span class="hidden xl:inline text-xs font-semibold uppercase tracking-widest">Buscar</span>
+                </button>
+
+                <button onclick="showToast('Você possui ' + wishlist.length + ' itens salvos nos favoritos.')" class="hidden sm:flex items-center gap-1.5 text-lg hover:opacity-60 transition relative" aria-label="Favoritos">
+                    <i class="fa-regular fa-heart text-base"></i>
+                    <span id="wishlistCount" class="font-mono text-[11px] bg-stoneBg px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button id="cartOpenBtn" class="flex items-center gap-2 bg-obsidian text-alabaster px-3.5 py-2 rounded-full hover:bg-charcoal transition text-xs font-semibold tracking-wider uppercase">
+                    <i class="fa-solid fa-bag-shopping text-xs"></i>
+                    <span class="hidden sm:inline">Sacola</span>
+                    <span id="cartBadge" class="font-mono bg-alabaster text-obsidian w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold">1</span>
                 </button>
             </div>
         </div>
 
-        <!-- Menu Desktop -->
-        <nav class="bg-red-900 hidden md:block">
-            <div class="container mx-auto px-4">
-                <ul class="flex space-x-8 py-2 text-sm font-bold uppercase tracking-wide justify-center">
-                    <li><a href="#selecoes" class="text-yellow-400 hover:text-white transition">Camisas Copa 26</a></li>
-                    <li><a href="#sneakers" class="hover:text-yellow-400 transition">Sneakers Premium</a></li>
-                    <li><a href="#" class="hover:text-yellow-400 transition">Chuteiras</a></li>
-                    <li><a href="#" class="hover:text-yellow-400 transition">Corta-Vento</a></li>
-                    <li class="flex items-center gap-2 text-green-400 ml-8">
-                        <i class="fa-brands fa-pix"></i> 10% OFF NO PIX
-                    </li>
-                </ul>
+        <!-- Barra de Busca Expansível -->
+        <div id="searchBarContainer" class="hidden border-t border-black/10 bg-alabaster px-4 py-3">
+            <div class="max-w-2xl mx-auto relative flex items-center">
+                <i class="fa-solid fa-magnifying-glass text-muted absolute left-4 text-sm"></i>
+                <input id="searchInput" type="text" placeholder="Busque por sneakers, hoodies, jaquetas ou acessórios..." class="w-full bg-stoneBg/70 border border-black/10 rounded-full py-2.5 pl-11 pr-10 text-sm focus:outline-none focus:border-obsidian transition">
+                <button id="clearSearchBtn" class="absolute right-4 text-muted hover:text-obsidian text-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <!-- Super Banner "Pague 2 Leve 3" -->
-    <section class="bg-black relative overflow-hidden flex items-center min-h-[350px] md:min-h-[500px]">
-        <!-- Fundo Torcida -->
-        <div class="absolute inset-0 opacity-40">
-            <img src="https://cdn.folhape.com.br/img/c/1200/900/dn_arquivo/2024/04/santiago-foto.jpg" alt="Estádio" class="w-full h-full object-cover">
-        </div>
-        
-        <div class="container mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center justify-center md:justify-between text-center md:text-left py-8">
-            <!-- Textos -->
-            <div class="w-full md:w-1/2 space-y-2 md:space-y-4">
-                <div class="inline-block bg-yellow-400 text-black font-bold text-xs md:text-sm px-3 py-1 rounded-sm uppercase tracking-widest mb-2">Desconto no Carrinho</div>
-                <h1 class="text-brandRed text-6xl sm:text-7xl md:text-9xl font-display font-bold italic leading-none drop-shadow-lg">
-                    PAGUE 2
+    <!-- Hero Editorial -->
+    <section class="relative bg-obsidian text-alabaster overflow-hidden">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[540px] lg:min-h-[660px]">
+            
+            <!-- Conteúdo Esquerda -->
+            <div class="lg:col-span-6 flex flex-col justify-center px-6 sm:px-10 lg:px-14 py-14 lg:py-20 z-10 relative">
+                <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-stone-300 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                    Seasonal Drop · Archive 04
+                </div>
+                
+                <h1 class="font-display text-5xl sm:text-6xl xl:text-7xl font-bold uppercase tracking-tight leading-[0.95] mb-6">
+                    Essentials <br>
+                    <span class="text-stone-400 font-medium">&amp; Curated</span> <br>
+                    Sneakers.
                 </h1>
-                <h1 class="text-white text-6xl sm:text-7xl md:text-9xl font-display font-bold italic leading-none drop-shadow-lg mb-4">
-                    LEVE 3
-                </h1>
-                <p class="text-white text-sm md:text-xl font-medium uppercase bg-brandRed inline-block px-4 py-2 transform -skew-x-12 border-2 border-white">
-                    <span class="inline-block transform skew-x-12">Compre 2 camisas e a 3ª é GRÁTIS!</span>
+                
+                <p class="text-stone-300 text-sm sm:text-base max-w-md leading-relaxed mb-8 font-normal">
+                    Peças selecionadas, modelagens contemporâneas e os tênis mais desejados do mercado global com envio imediato para todo o Brasil.
                 </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#catalogo" class="bg-alabaster text-obsidian px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-stone-200 transition inline-flex items-center gap-2">
+                        Explorar Catálogo
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                    <a href="#catalogo" onclick="filterProducts('sneakers')" class="border border-white/25 text-alabaster px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition">
+                        Ver Sneakers
+                    </a>
+                </div>
+
+                <!-- Métricas sutis -->
+                <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/10 max-w-md">
+                    <div>
+                        <p class="font-display text-xl sm:text-2xl font-bold">100%</p>
+                        <p class="text-[11px] text-stone-400 uppercase tracking-wider mt-0.5">Autenticidade</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-xl sm:text-2xl font-bold">24h</p>
+                        <p class="text-[11px] text-stone-400 uppercase tracking-wider mt-0.5">Despacho Rápido</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-xl sm:text-2xl font-bold">6x</p>
+                        <p class="text-[11px] text-stone-400 uppercase tracking-wider mt-0.5">Sem Juros</p>
+                    </div>
+                </div>
             </div>
 
-            <!-- Imagens no Banner (Só aparece bem no Desktop e Tablets grandes) -->
-            <div class="hidden md:flex w-1/2 relative h-[400px] items-center justify-center">
-                <img src="https://acdn-us.mitiendanube.com/stores/002/255/556/products/img_3398-86fd3689100ffec45617656789843186-1024-1024.webp" class="absolute z-10 transform -rotate-12 -translate-x-24 w-48 drop-shadow-2xl mix-blend-multiply bg-white rounded-xl p-2" alt="Argentina">
-                <img src="https://acdn-us.mitiendanube.com/stores/001/402/723/products/74560fd4-07c6a0e5153e99174a17395383691981-1024-1024.webp" class="absolute z-30 transform scale-125 w-56 drop-shadow-2xl mix-blend-multiply bg-white rounded-xl border-4 border-yellow-400 p-2" alt="Brasil">
-                <img src="https://acdn-us.mitiendanube.com/stores/002/536/162/products/camisa-franca-2026-copa-do-mundo-torcedor-nike-azul-imagem1-webp-79b9a01266c6196b4c17668030937477-480-0.webp" class="absolute z-20 transform rotate-12 translate-x-24 w-48 drop-shadow-2xl mix-blend-multiply bg-white rounded-xl p-2" alt="França">
+            <!-- Imagem Editorial Direita -->
+            <div class="lg:col-span-6 relative min-h-[340px] lg:min-h-full bg-charcoal overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1400&auto=format&fit=crop" 
+                     alt="Curated Sneakers & Streetwear" 
+                     class="w-full h-full object-cover object-center opacity-90">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent lg:bg-gradient-to-r lg:from-obsidian lg:via-obsidian/20 lg:to-transparent"></div>
+                
+                <!-- Card Flutuante Minimalista -->
+                <div class="hidden sm:flex absolute bottom-8 right-8 bg-alabaster/95 backdrop-blur-md text-obsidian p-4 rounded-2xl shadow-2xl items-center gap-4 max-w-xs border border-black/5">
+                    <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?q=80&w=300&auto=format&fit=crop" alt="Destaque" class="w-16 h-16 rounded-xl object-cover bg-stoneBg">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-accent font-semibold">Destaque da Semana</span>
+                        <h4 class="font-display font-bold text-sm leading-tight mt-0.5">Air Low Essential White</h4>
+                        <p class="font-mono text-xs font-medium mt-1">R$ 649,90</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Faixa de Diferenciais -->
+    <section class="border-b border-black/10 bg-alabaster">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-black/10">
+                <div class="py-5 px-2 sm:px-6 flex items-center gap-3.5">
+                    <i class="fa-solid fa-box-open text-lg text-obsidian/80"></i>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider">Pronta Entrega</h4>
+                        <p class="text-[11px] text-muted mt-0.5">Envio com código de rastreio</p>
+                    </div>
+                </div>
+                <div class="py-5 px-2 sm:px-6 flex items-center gap-3.5">
+                    <i class="fa-brands fa-pix text-lg text-obsidian/80"></i>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider">5% Off no Pix</h4>
+                        <p class="text-[11px] text-muted mt-0.5">Desconto aplicado na sacola</p>
+                    </div>
+                </div>
+                <div class="py-5 px-2 sm:px-6 flex items-center gap-3.5">
+                    <i class="fa-solid fa-shield-check fa-solid fa-certificate text-lg text-obsidian/80"></i>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider">Qualidade Premium</h4>
+                        <p class="text-[11px] text-muted mt-0.5">Curadoria rigorosa peça a peça</p>
+                    </div>
+                </div>
+                <div class="py-5 px-2 sm:px-6 flex items-center gap-3.5">
+                    <i class="fa-solid fa-rotate-left text-lg text-obsidian/80"></i>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider">Troca Facilitada</h4>
+                        <p class="text-[11px] text-muted mt-0.5">Primeira troca gratuita em 7 dias</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Benefícios Mobile-Friendly (Scroll horizontal no mobile) -->
-    <section class="bg-white py-4 shadow-sm mb-8 border-b border-gray-200">
-        <div class="container mx-auto px-4">
-            <div class="flex overflow-x-auto no-scrollbar gap-6 snap-x">
-                <div class="flex items-center gap-3 min-w-[200px] snap-center">
-                    <i class="fa-solid fa-truck-fast text-2xl text-brandRed"></i>
-                    <div>
-                        <h4 class="font-bold text-sm leading-tight">Frete Grátis</h4>
-                        <p class="text-xs text-gray-500">Para todo Brasil</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-3 min-w-[200px] snap-center">
-                    <i class="fa-brands fa-pix text-2xl text-green-500"></i>
-                    <div>
-                        <h4 class="font-bold text-sm leading-tight">10% Off no Pix</h4>
-                        <p class="text-xs text-gray-500">Aprovação imediata</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-3 min-w-[200px] snap-center">
-                    <i class="fa-solid fa-shield-halved text-2xl text-blue-600"></i>
-                    <div>
-                        <h4 class="font-bold text-sm leading-tight">Compra Segura</h4>
-                        <p class="text-xs text-gray-500">Garantia total</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO 1: CAMISAS COPA 2026 (10 Produtos) -->
-    <section id="selecoes" class="container mx-auto px-2 md:px-4 mb-16">
-        <div class="flex justify-between items-end mb-6 px-2">
+    <!-- Grid Editorial de Categorias -->
+    <section id="colecoes" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
-                <h2 class="text-2xl md:text-4xl font-display font-bold uppercase"><span class="text-brandRed">Seleções</span> Copa 26</h2>
-                <p class="text-xs md:text-sm text-gray-500 mt-1">Aqueça para o Mundial com a peita nova.</p>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Curadoria por Estilo</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold uppercase tracking-tight mt-1">Explore os Departamentos</h2>
             </div>
+            <a href="#catalogo" onclick="filterProducts('todos')" class="text-xs font-bold uppercase tracking-widest border-b border-obsidian pb-1 self-start sm:self-auto hover:opacity-60 transition">
+                Ver Tudo
+            </a>
         </div>
 
-        <!-- Grid: 2 colunas no celular, 5 colunas no PC -->
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
-            
-            <!-- Item 1: Brasil -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <span class="absolute top-2 left-2 bg-brandRed text-white text-[10px] font-bold px-2 py-1 rounded z-10">-20%</span>
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/001/402/723/products/74560fd4-07c6a0e5153e99174a17395383691981-1024-1024.webp" alt="Brasil" class="w-full h-full object-contain product-img">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+            <!-- Categoria 1 -->
+            <a href="#catalogo" onclick="filterProducts('vestuario')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[4/5] bg-stoneBg">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=900&auto=format&fit=crop" alt="Vestuário Streetwear" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-alabaster flex items-end justify-between">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-stone-300">01 / Apparel</span>
+                        <h3 class="font-display text-2xl font-bold uppercase mt-1">Vestuário &amp; Tees</h3>
+                    </div>
+                    <span class="w-10 h-10 rounded-full bg-alabaster text-obsidian flex items-center justify-center group-hover:translate-x-1 transition">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </span>
                 </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Brasileira 2026</h3>
-                <div class="flex flex-col mb-3">
-                    <span class="text-gray-400 line-through text-[10px]">R$ 349,90</span>
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 279,90</span>
-                </div>
-                <button class="w-full bg-brandRed text-white font-bold py-2 rounded text-xs uppercase btn-pulse mt-auto">Comprar</button>
-            </div>
+            </a>
 
-            <!-- Item 2: Argentina -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/002/255/556/products/img_3398-86fd3689100ffec45617656789843186-1024-1024.webp" alt="Argentina" class="w-full h-full object-contain product-img">
+            <!-- Categoria 2 -->
+            <a href="#catalogo" onclick="filterProducts('sneakers')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[4/5] bg-stoneBg">
+                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=900&auto=format&fit=crop" alt="Sneakers" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-alabaster flex items-end justify-between">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-stone-300">02 / Footwear</span>
+                        <h3 class="font-display text-2xl font-bold uppercase mt-1">Sneakers Exclusivos</h3>
+                    </div>
+                    <span class="w-10 h-10 rounded-full bg-alabaster text-obsidian flex items-center justify-center group-hover:translate-x-1 transition">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </span>
                 </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Argentina 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
+            </a>
 
-            <!-- Item 3: França -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/002/536/162/products/camisa-franca-2026-copa-do-mundo-torcedor-nike-azul-imagem1-webp-79b9a01266c6196b4c17668030937477-480-0.webp" alt="França" class="w-full h-full object-contain product-img">
+            <!-- Categoria 3 -->
+            <a href="#catalogo" onclick="filterProducts('outerwear')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-[4/5] bg-stoneBg">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=900&auto=format&fit=crop" alt="Outerwear" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-alabaster flex items-end justify-between">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-stone-300">03 / Layers</span>
+                        <h3 class="font-display text-2xl font-bold uppercase mt-1">Jaquetas &amp; Hoodies</h3>
+                    </div>
+                    <span class="w-10 h-10 rounded-full bg-alabaster text-obsidian flex items-center justify-center group-hover:translate-x-1 transition">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </span>
                 </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Francesa 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
-            <!-- Item 4: Espanha -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/002/255/556/products/img_3416-5a6c189efe91e1647017656793475546-1024-1024.webp" alt="Espanha" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Espanhola 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
-            <!-- Item 5: Bélgica -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/002/536/162/products/camisa-belgica-home-2026-copa-do-mundo-torcedor-adidas-imagem1-webp-a521226fdd00fcd8e917608323364004-1024-1024.webp" alt="Bélgica" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Belga 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
-            <!-- Item 6: Itália -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/001/402/723/products/202511071223225-b47f0deda902c687d117625634556282-640-0.webp" alt="Itália" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Italiana 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
-            <!-- Item 7: Uruguai -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <span class="absolute top-2 left-2 bg-blue-500 text-white text-[10px] font-bold px-2 py-1 rounded z-10">NOVO</span>
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/001/876/620/products/camisa-uruguai-copa-do-mundo-2026-azul-celeste-uruguay-home-2026-modelo-player-uniforme-titular-valverde-canobbio-arrascaeta-varela-ronald-araujo-piquerez-bentancur-zalazar-1-31a471642ae82f755817660153862625-1024-1024.webp" alt="Uruguai" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Uruguaia 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
-            <!-- Item 8: Portugal -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/002/536/162/products/camisa-selecao-portugal-home-2026-copa-do-mundo-nike-imagem1-webp-89a3ef7b4ce929c62317589418786634-1024-1024.webp" alt="Portugal" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Portugal 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
-            <!-- Item 9: Inglaterra -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/002/536/162/products/camisa-inglaterra-2026-copa-do-mundo-jogador-adidas-imagem1-webp-ba1cf6254fbd2e686a17608362067680-1024-1024.webp" alt="Inglaterra" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Inglesa 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
-            <!-- Item 10: Alemanha -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card relative border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/002/536/162/products/camisa-alemanha-home-2026-copa-do-mundo-torcedor-adidas-imagem1-web-ae562d6ebc98cfded217615303543941-1024-1024.webp" alt="Alemanha" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Camisa Seleção Alemã 2026</h3>
-                <div class="flex flex-col mb-3 mt-auto">
-                    <span class="text-lg md:text-xl font-display font-bold text-green-600">R$ 299,90</span>
-                </div>
-                <button class="w-full bg-black hover:bg-brandRed text-white font-bold py-2 rounded text-xs uppercase transition">Comprar</button>
-            </div>
-
+            </a>
         </div>
     </section>
 
-    <!-- Banner Intermediário (Estilo Hype) -->
-    <section class="container mx-auto px-2 md:px-4 mb-16">
-        <div class="bg-gradient-to-r from-gray-900 to-black rounded-xl overflow-hidden flex flex-col md:flex-row items-center shadow-lg">
-            <div class="w-full md:w-1/2 p-6 md:p-12 text-center md:text-left">
-                <span class="text-brandRed font-bold text-xs tracking-widest uppercase mb-1 block">Drops Exclusivos</span>
-                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-3 uppercase">Sneakers <br>Importados</h2>
-                <p class="text-gray-400 text-sm md:text-base mb-6">A revolução no seu estilo. Modelos limitados a pronta entrega.</p>
-                <a href="#sneakers" class="inline-block bg-white text-black font-bold uppercase px-6 py-3 rounded text-sm hover:bg-brandRed hover:text-white transition">
-                    Ver Todos
-                </a>
-            </div>
-            <div class="w-full md:w-1/2 h-48 md:h-80 bg-gray-800">
-                <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80" alt="Sneakers Banner">
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO 2: SNEAKERS (10 Produtos) -->
-    <section id="sneakers" class="container mx-auto px-2 md:px-4 mb-20">
-        <div class="flex justify-between items-end mb-6 px-2">
+    <!-- Seção Principal do Catálogo -->
+    <section id="catalogo" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-20">
+        <!-- Cabeçalho e Filtros -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-black/10 mb-8">
             <div>
-                <h2 class="text-2xl md:text-4xl font-display font-bold uppercase"><span class="text-brandRed">Sneakers</span> Premium</h2>
-                <p class="text-xs md:text-sm text-gray-500 mt-1">Os modelos mais hypados do mercado.</p>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Seleção Atual</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold uppercase tracking-tight mt-1">Catálogo em Destaque</h2>
+            </div>
+
+            <!-- Controles de Filtro e Ordenação -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+                <!-- Pills de Categoria -->
+                <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                    <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-obsidian text-alabaster transition whitespace-nowrap">Todos</button>
+                    <button data-filter="sneakers" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stoneBg text-obsidian hover:bg-stone-300 transition whitespace-nowrap">Sneakers</button>
+                    <button data-filter="vestuario" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stoneBg text-obsidian hover:bg-stone-300 transition whitespace-nowrap">Vestuário</button>
+                    <button data-filter="outerwear" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stoneBg text-obsidian hover:bg-stone-300 transition whitespace-nowrap">Outerwear</button>
+                    <button data-filter="acessorios" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stoneBg text-obsidian hover:bg-stone-300 transition whitespace-nowrap">Acessórios</button>
+                </div>
+
+                <!-- Ordenação -->
+                <select id="sortSelect" class="bg-transparent border border-black/15 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider focus:outline-none focus:border-obsidian cursor-pointer">
+                    <option value="featured">Destaques</option>
+                    <option value="low">Menor Preço</option>
+                    <option value="high">Maior Preço</option>
+                </select>
             </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
-            
-            <!-- Sneaker 1 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://imgnike-a.akamaihd.net/768x768/058889NXA1.jpg" alt="Sneaker 1" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Premium Importado SB Preto</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 599,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
+        <!-- Grid de Produtos (Gerado dinamicamente pelo JS) -->
+        <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+            <!-- Cards injetados via JS -->
+        </div>
 
-            <!-- Sneaker 2 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://imgnike-a.akamaihd.net/1920x1920/029351IM.jpg" alt="Sneaker 2" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Retro High Vermelho/Preto</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 649,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 3 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col relative">
-                <span class="absolute top-2 left-2 bg-brandDark text-white text-[10px] font-bold px-2 py-1 rounded z-10">TOP 1 VENDAS</span>
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://cdn.awsli.com.br/600x450/1058/1058679/produto/24695846892f7efcb0b.jpg" alt="Sneaker 3" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Low Cinza Claro Hype</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 499,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 4 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://cdn.awsli.com.br/600x1000/1714/1714539/produto/289387229/945b10f78b8850fa776d90ff1c0d6be9-up3xgpmon6.jpeg" alt="Sneaker 4" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Plataforma Star Preto</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 399,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 5 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://cdn.sistemawbuy.com.br/arquivos/166fcfbb01a4298859733979165c67aa/produtos/SAE4NEI6/whatsapp-image-2021-11-24-at-21-28-19-1-63ec559551c3f.jpeg" alt="Sneaker 5" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Low Branco e Preto Clássico</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 499,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 6 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://cdn.awsli.com.br/600x1000/1064/1064602/produto/265015770/6ccfb8be-326f-40a6-aa39-1b8d973aaae6-z1c2xekqso.jpg" alt="Sneaker 6" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker High Verde Musgo Importado</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 549,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 7 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col relative">
-                 <span class="absolute top-2 left-2 bg-yellow-400 text-black text-[10px] font-bold px-2 py-1 rounded z-10">LANÇAMENTO</span>
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://cdn.awsli.com.br/800x800/2583/2583374/produto/307798661/57a6ebaf593722134fb936489939289a-kxum7h7gjb.jpeg" alt="Sneaker 7" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Low Travis Collab Reverse</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 799,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 8 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/448/999/products/img_4559-ffb1ab9be3086bc2bf17312856092041-480-0.webp" alt="Sneaker 8" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Casual Street Suede Black</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 449,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 9 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://cdn.awsli.com.br/600x1000/1064/1064602/produto/301889353/d090056d-890a-465c-a312-b79db7e5993a-shsdilcutf.jpg" alt="Sneaker 9" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Retro High Cinza Especial</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 599,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
-            <!-- Sneaker 10 -->
-            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-shadow p-2 md:p-3 product-card border border-gray-100 flex flex-col relative">
-                <div class="bg-white rounded-lg aspect-square mb-2 flex items-center justify-center p-2">
-                    <img src="https://acdn-us.mitiendanube.com/stores/448/999/products/5a6d9057-575c-4ae4-8d1e-ea1106b3f7b9-a8a36b1367b3685f3f17360875016447-480-0.webp" alt="Sneaker 10" class="w-full h-full object-contain product-img">
-                </div>
-                <h3 class="font-bold text-[11px] md:text-sm mb-1 leading-tight flex-grow">Sneaker Low Branco e Azul UNC</h3>
-                <div class="mt-auto mb-3">
-                    <span class="text-lg md:text-xl font-display font-bold text-brandDark">R$ 529,90</span>
-                </div>
-                <button class="w-full bg-gray-100 text-black border border-gray-300 hover:bg-brandRed hover:text-white font-bold py-2 rounded text-xs uppercase transition">Ver Detalhes</button>
-            </div>
-
+        <!-- Estado vazio de busca -->
+        <div id="emptyState" class="hidden text-center py-20">
+            <i class="fa-solid fa-magnifying-glass text-3xl text-muted mb-4"></i>
+            <h3 class="font-display text-2xl font-bold uppercase">Nenhum produto encontrado</h3>
+            <p class="text-sm text-muted mt-1 mb-6">Tente limpar os filtros ou buscar por outro termo.</p>
+            <button onclick="resetFilters()" class="bg-obsidian text-alabaster px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest">Limpar Filtros</button>
         </div>
     </section>
 
-    <!-- Rodapé -->
-    <footer class="bg-brandDark text-gray-400 pt-12 pb-8 border-t-[6px] border-brandRed">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-2xl font-display font-bold italic tracking-wider text-white mb-4">
-                <i class="fa-solid fa-earth-americas text-brandRed"></i> Imports
-            </h2>
-            <p class="text-xs md:text-sm mb-6 max-w-md mx-auto">A loja oficial do seu estilo. Enviamos para todo o Brasil com código de rastreio e garantia de entrega.</p>
-            
-            <div class="flex justify-center gap-4 text-2xl mb-8">
-                <i class="fa-brands fa-pix text-[#32BCAD]"></i>
-                <i class="fa-brands fa-cc-visa text-blue-500"></i>
-                <i class="fa-brands fa-cc-mastercard text-red-500"></i>
+    <!-- Banner Lookbook Intermediário -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 mb-20">
+        <div class="relative rounded-3xl overflow-hidden bg-obsidian text-alabaster grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 z-10">
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-accent font-semibold">Editorial Lookbook</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-none mt-3 mb-4">
+                    Minimalismo Urbano <br>em Cada Detalhe.
+                </h2>
+                <p class="text-stone-300 text-sm sm:text-base max-w-md leading-relaxed mb-8">
+                    Tecidos pesados de alta gramatura, silhuetas oversized e acabamentos importados pensados para quem valoriza presença sem exageros.
+                </p>
+                <button onclick="openLookbookToast()" class="bg-alabaster text-obsidian px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-stone-200 transition">
+                    Explorar Peças Essenciais
+                </button>
             </div>
-            
-            <div class="border-t border-gray-800 pt-6 text-[10px] md:text-xs">
-                &copy; 2026 Imports. CNPJ: 00.000.000/0001-00 <br>
-                Desenvolvido para gerar resultados reais.
+            <div class="lg:col-span-6 h-72 sm:h-96 lg:h-[460px] relative">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="Lookbook Editorial" class="w-full h-full object-cover opacity-85">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent lg:bg-gradient-to-r lg:from-obsidian lg:to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Refinado -->
+    <footer class="bg-obsidian text-alabaster border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+                
+                <!-- Marca & Newsletter -->
+                <div class="lg:col-span-5">
+                    <a href="#" class="font-display text-3xl font-bold tracking-tighter uppercase inline-block mb-4">
+                        IMPORTS<span class="text-xs align-top font-mono font-normal">®</span>
+                    </a>
+                    <p class="text-stone-400 text-sm max-w-sm leading-relaxed mb-6">
+                        Curadoria independente de streetwear, outerwear e sneakers importados. Autenticidade e estética atemporal.
+                    </p>
+
+                    <form onsubmit="handleNewsletter(event)" class="max-w-sm">
+                        <label class="font-mono text-[10px] uppercase tracking-widest text-stone-400 block mb-2">Acesso Antecipado aos Drops</label>
+                        <div class="flex gap-2">
+                            <input type="email" required placeholder="seu@email.com" class="w-full bg-white/5 border border-white/15 rounded-full px-4 py-2.5 text-sm text-alabaster placeholder:text-stone-500 focus:outline-none focus:border-alabaster">
+                            <button type="submit" class="bg-alabaster text-obsidian px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-stone-200 transition whitespace-nowrap">
+                                Entrar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Links -->
+                <div class="lg:col-span-2">
+                    <h4 class="font-mono text-xs uppercase tracking-widest text-stone-400 mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-300">
+                        <li><a href="#catalogo" onclick="filterProducts('todos')" class="hover:text-white transition">Todos os Produtos</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('sneakers')" class="hover:text-white transition">Sneakers</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('vestuario')" class="hover:text-white transition">Vestuário</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('outerwear')" class="hover:text-white transition">Outerwear</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('acessorios')" class="hover:text-white transition">Acessórios</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h4 class="font-mono text-xs uppercase tracking-widest text-stone-400 mb-4">Suporte</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-300">
+                        <li><a href="#" onclick="showToast('Rastreie seu pedido pelo link enviado no e-mail.'); return false;" class="hover:text-white transition">Rastrear Pedido</a></li>
+                        <li><a href="#" onclick="showToast('Trocas e devoluções gratuitas em até 7 dias.'); return false;" class="hover:text-white transition">Trocas e Devoluções</a></li>
+                        <li><a href="#" onclick="showToast('Guia de medidas disponível na página de cada item.'); return false;" class="hover:text-white transition">Guia de Tamanhos</a></li>
+                        <li><a href="#" onclick="showToast('Atendimento via WhatsApp: Seg a Sex, 9h às 18h.'); return false;" class="hover:text-white transition">Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Redes & Pagamento -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-mono text-xs uppercase tracking-widest text-stone-400 mb-4">Conecte-se</h4>
+                    <div class="flex gap-3 mb-8">
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-alabaster hover:text-obsidian transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-alabaster hover:text-obsidian transition"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-alabaster hover:text-obsidian transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+
+                    <h4 class="font-mono text-xs uppercase tracking-widest text-stone-400 mb-3">Pagamento Seguro</h4>
+                    <div class="flex items-center gap-3 text-xl text-stone-400">
+                        <i class="fa-brands fa-pix hover:text-white transition" title="Pix"></i>
+                        <i class="fa-brands fa-cc-visa hover:text-white transition" title="Visa"></i>
+                        <i class="fa-brands fa-cc-mastercard hover:text-white transition" title="Mastercard"></i>
+                        <i class="fa-brands fa-apple-pay hover:text-white transition" title="Apple Pay"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-500">
+                <p>&copy; 2026 IMPORTS® Studio. Todos os direitos reservados.</p>
+                <p class="font-mono text-[11px]">DESIGNED FOR HIGH-END E-COMMERCE</p>
             </div>
         </div>
     </footer>
 
-    <!-- BARRA INFERIOR MOBILE (Estilo Aplicativo) - Só aparece no celular -->
-    <div class="md:hidden fixed bottom-0 w-full bg-white text-gray-600 flex justify-around items-center py-2 bottom-nav z-50 pb-safe">
-        <a href="#" class="flex flex-col items-center p-2 text-brandRed">
-            <i class="fa-solid fa-house text-lg mb-1"></i>
-            <span class="text-[9px] font-bold">Início</span>
+    <!-- Bottom Nav Mobile (App Style) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-alabaster/90 backdrop-blur-lg border-t border-black/10 z-30 flex justify-around items-center py-2.5 px-2">
+        <a href="#" class="flex flex-col items-center gap-1 text-obsidian">
+            <i class="fa-solid fa-house text-base"></i>
+            <span class="text-[10px] font-semibold">Início</span>
         </a>
-        <a href="#selecoes" class="flex flex-col items-center p-2 hover:text-brandRed transition">
-            <i class="fa-solid fa-shirt text-lg mb-1"></i>
-            <span class="text-[9px] font-bold">Camisas</span>
+        <a href="#catalogo" onclick="filterProducts('vestuario')" class="flex flex-col items-center gap-1 text-muted hover:text-obsidian transition">
+            <i class="fa-solid fa-shirt text-base"></i>
+            <span class="text-[10px] font-semibold">Roupas</span>
         </a>
-        <a href="#sneakers" class="flex flex-col items-center p-2 hover:text-brandRed transition">
-            <i class="fa-solid fa-shoe-prints text-lg mb-1"></i>
-            <span class="text-[9px] font-bold">Sneakers</span>
+        <a href="#catalogo" onclick="filterProducts('sneakers')" class="flex flex-col items-center gap-1 text-muted hover:text-obsidian transition">
+            <i class="fa-solid fa-shoe-prints text-base"></i>
+            <span class="text-[10px] font-semibold">Sneakers</span>
         </a>
-        <a href="#" class="flex flex-col items-center p-2 text-green-500 hover:text-green-600 transition">
-            <i class="fa-brands fa-whatsapp text-xl mb-1"></i>
-            <span class="text-[9px] font-bold">Contato</span>
-        </a>
+        <button onclick="openCart()" class="flex flex-col items-center gap-1 text-muted hover:text-obsidian transition relative">
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span class="text-[10px] font-semibold">Sacola</span>
+        </button>
+    </nav>
+
+    <!-- Menu Drawer Mobile -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+        <div id="mobileDrawerBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="relative w-72 max-w-[85%] bg-alabaster h-full p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-black/10">
+                    <span class="font-display text-2xl font-bold uppercase tracking-tight">IMPORTS®</span>
+                    <button id="closeMobileMenuBtn" class="text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <ul class="mt-6 space-y-4 font-display text-xl font-semibold uppercase">
+                    <li><a href="#colecoes" onclick="closeMobileMenu()" class="block py-1">Coleções</a></li>
+                    <li><a href="#catalogo" onclick="filterProducts('todos'); closeMobileMenu()" class="block py-1">Todos os Produtos</a></li>
+                    <li><a href="#catalogo" onclick="filterProducts('sneakers'); closeMobileMenu()" class="block py-1">Sneakers</a></li>
+                    <li><a href="#catalogo" onclick="filterProducts('vestuario'); closeMobileMenu()" class="block py-1">Vestuário</a></li>
+                    <li><a href="#catalogo" onclick="filterProducts('outerwear'); closeMobileMenu()" class="block py-1">Outerwear</a></li>
+                    <li><a href="#catalogo" onclick="filterProducts('acessorios'); closeMobileMenu()" class="block py-1">Acessórios</a></li>
+                </ul>
+            </div>
+            <div class="pt-6 border-t border-black/10 text-xs text-muted">
+                <p class="font-semibold text-obsidian mb-1">Atendimento Concierge</p>
+                <p>Seg a Sex · 09h às 18h</p>
+            </div>
+        </div>
     </div>
 
-    <!-- Botão WhatsApp Flutuante (Apenas Desktop, pois no mobile já tem na barra inferior) -->
-    <a href="#" class="hidden md:flex fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full items-center justify-center text-3xl shadow-lg hover:scale-110 transition z-50">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+    <!-- Drawer da Sacola (Carrinho) -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div id="cartBackdrop" class="absolute inset-0 bg-black/55 backdrop-blur-sm transition-opacity"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-alabaster shadow-2xl flex flex-col">
+            <!-- Header Sacola -->
+            <div class="px-6 py-5 border-b border-black/10 flex items-center justify-between bg-white/40">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-obsidian text-alabaster flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold uppercase tracking-tight leading-none">Sua Sacola</h3>
+                        <p id="cartHeaderCount" class="font-mono text-[10px] text-muted uppercase mt-1">1 item selecionado</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCart()" class="font-mono text-[10px] uppercase tracking-wider text-muted hover:text-accent px-2 py-1 transition">
+                        Limpar
+                    </button>
+                    <button id="cartCloseBtn" class="w-9 h-9 rounded-full bg-stoneBg/80 hover:bg-obsidian hover:text-alabaster flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
 
+            <!-- Barra Frete Grátis -->
+            <div class="px-6 py-3.5 bg-stoneBg/60 border-b border-black/5">
+                <div class="flex items-center justify-center gap-2 mb-2">
+                    <i class="fa-solid fa-truck-fast text-[11px] text-obsidian/70"></i>
+                    <p id="freeShippingText" class="text-xs font-medium"></p>
+                </div>
+                <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden">
+                    <div id="freeShippingBar" class="h-full bg-obsidian rounded-full transition-all duration-500" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- Conteúdo Scrollável (Itens + Complete o Look) -->
+            <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+                <!-- Lista de Itens -->
+                <div id="cartItemsContainer" class="space-y-3">
+                    <!-- Injetado via JS -->
+                </div>
+
+                <!-- Upsell: Complete o Look -->
+                <div id="cartUpsellSection" class="pt-4 border-t border-black/10">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-muted font-semibold">Complete o Look</span>
+                        <span class="font-mono text-[10px] text-muted">1-Click Add</span>
+                    </div>
+                    <div id="cartUpsellContainer" class="grid grid-cols-2 gap-2.5">
+                        <!-- Injetado via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Sacola -->
+            <div class="p-6 border-t border-black/10 bg-white/80 backdrop-blur-md space-y-4">
+                <!-- Cupom de Desconto -->
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-tag text-[11px] text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="couponInput" type="text" placeholder="Cupom (ex: DROP10)" class="w-full bg-alabaster border border-black/15 rounded-full pl-9 pr-3 py-2 text-xs font-mono uppercase placeholder:normal-case placeholder:font-sans focus:outline-none focus:border-obsidian transition">
+                    </div>
+                    <button onclick="applyCoupon()" class="px-4 py-2 rounded-full border border-obsidian text-[11px] font-bold uppercase tracking-wider hover:bg-obsidian hover:text-alabaster transition">
+                        Aplicar
+                    </button>
+                </div>
+
+                <!-- Resumo de Valores -->
+                <div class="space-y-1.5 text-xs pt-1">
+                    <div class="flex justify-between text-muted">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal" class="font-mono">R$ 0,00</span>
+                    </div>
+                    <div id="couponDiscountRow" class="hidden justify-between text-accent font-medium">
+                        <span>Cupom aplicado (<span id="couponCodeLabel" class="font-mono"></span>)</span>
+                        <div class="flex items-center gap-2">
+                            <span id="cartCouponDiscount" class="font-mono">- R$ 0,00</span>
+                            <button onclick="removeCoupon()" class="text-[10px] underline text-muted hover:text-obsidian">remover</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between text-obsidian font-bold text-sm pt-1.5 border-t border-black/10">
+                        <span>Total</span>
+                        <span id="cartFinalTotal" class="font-mono">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-emerald-700 font-semibold text-xs bg-emerald-50 border border-emerald-200/70 rounded-xl px-3 py-2">
+                        <span class="flex items-center gap-1.5"><i class="fa-brands fa-pix"></i> No Pix (5% OFF)</span>
+                        <span id="cartPixTotal" class="font-mono">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button onclick="checkoutAction()" class="w-full bg-obsidian text-alabaster py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-charcoal transition flex items-center justify-center gap-2 shadow-lg shadow-black/10">
+                    Finalizar Compra
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Quick View (Detalhes do Produto) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div id="modalBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+        <div class="relative bg-alabaster rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto md:overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 animate-fade-up border border-black/10">
+            
+            <button id="closeModalBtn" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur border border-black/10 flex items-center justify-center hover:bg-obsidian hover:text-alabaster transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <!-- Coluna Imagem -->
+            <div class="md:col-span-6 relative bg-stoneBg aspect-[4/4] md:aspect-auto md:min-h-[500px] overflow-hidden">
+                <img id="modalImg" src="" alt="Produto" class="w-full h-full object-cover">
+                
+                <!-- Badge Produto -->
+                <span id="modalBadge" class="hidden absolute top-4 left-4 bg-obsidian/90 backdrop-blur-sm text-alabaster font-mono text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full"></span>
+
+                <!-- Selo Flutuante Inferior -->
+                <div class="absolute bottom-4 left-4 right-4 bg-alabaster/90 backdrop-blur-md border border-black/5 rounded-2xl px-4 py-2.5 flex items-center justify-between text-[11px]">
+                    <span class="flex items-center gap-2 font-semibold text-obsidian">
+                        <i class="fa-solid fa-certificate text-accent"></i> Curadoria Autenticada
+                    </span>
+                    <span class="font-mono text-[10px] text-muted uppercase">Pronta Entrega</span>
+                </div>
+            </div>
+
+            <!-- Coluna Informações -->
+            <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-alabaster">
+                <div>
+                    <!-- Meta Topo -->
+                    <div class="flex items-center justify-between gap-2 pr-8">
+                        <span id="modalCategory" class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted"></span>
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Em estoque
+                        </span>
+                    </div>
+
+                    <!-- Título -->
+                    <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold uppercase mt-2 leading-[1.05] tracking-tight"></h3>
+
+                    <!-- Bloco de Preço -->
+                    <div class="mt-4 pb-4 border-b border-black/10">
+                        <div class="flex items-baseline gap-2.5 flex-wrap">
+                            <p id="modalPrice" class="font-mono text-2xl font-bold text-obsidian"></p>
+                            <span id="modalOldPrice" class="hidden font-mono text-sm text-muted line-through"></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5">
+                            <span id="modalPixPrice" class="font-mono text-xs font-semibold text-emerald-700"></span>
+                            <span class="text-black/20 text-xs">•</span>
+                            <p id="modalInstallments" class="text-xs text-muted"></p>
+                        </div>
+                    </div>
+
+                    <!-- Descrição -->
+                    <p id="modalDesc" class="text-xs sm:text-sm text-obsidian/80 leading-relaxed mt-4"></p>
+
+                    <!-- Seletor de Tamanho + Guia -->
+                    <div class="mt-6">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="font-mono text-[11px] uppercase tracking-wider font-semibold">Tamanho:</span>
+                            <button onclick="toggleSizeGuide()" class="font-mono text-[10px] uppercase tracking-wider text-muted hover:text-obsidian underline underline-offset-4 transition">
+                                <i class="fa-solid fa-ruler-horizontal mr-1"></i>Guia de medidas
+                            </button>
+                        </div>
+
+                        <div id="modalSizes" class="flex flex-wrap gap-2">
+                            <!-- Tamanhos via JS -->
+                        </div>
+
+                        <!-- Mini Guia de Medidas (Expansível) -->
+                        <div id="sizeGuideBox" class="hidden mt-3 p-3 rounded-2xl bg-stoneBg/80 border border-black/5 text-[11px] text-obsidian/80 font-mono">
+                            <p class="font-semibold text-obsidian mb-1">Modelagem padrão importada (Fit confortável):</p>
+                            <p>P (38-40) · M (40-42) · G (42-44) · GG (44-46) | Calçados: forma padrão BR.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações + Selos -->
+                <div class="mt-7 pt-5 border-t border-black/10 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <button id="modalAddBtn" class="flex-1 bg-obsidian text-alabaster py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-charcoal transition flex items-center justify-center gap-2 shadow-lg shadow-black/10">
+                            <i class="fa-solid fa-bag-shopping text-xs"></i>
+                            Adicionar à Sacola
+                        </button>
+                        <button id="modalWishBtn" onclick="toggleModalWishlist()" class="w-12 h-12 rounded-full border border-black/15 flex items-center justify-center hover:border-obsidian transition" aria-label="Favoritar">
+                            <i class="fa-regular fa-heart text-base"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center font-mono text-[10px] text-muted">
+                        <div class="bg-stoneBg/60 rounded-xl py-2 px-1"><i class="fa-solid fa-bolt mr-1 text-obsidian"></i>Envio 24h</div>
+                        <div class="bg-stoneBg/60 rounded-xl py-2 px-1"><i class="fa-solid fa-rotate-left mr-1 text-obsidian"></i>7d Troca</div>
+                        <div class="bg-stoneBg/60 rounded-xl py-2 px-1"><i class="fa-solid fa-shield-halved mr-1 text-obsidian"></i>Original</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-obsidian text-alabaster px-5 py-3 rounded-full shadow-xl text-xs font-medium tracking-wide flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg"></span>
+    </div>
+
+    <!-- Javascript Interativo -->
+    <script>
+        // Banco de Produtos Curado (Sem itens de Copa, 100% Streetwear/Sneakers/Lifestyle)
+        const products = [
+            {
+                id: 1,
+                name: "Air Low Essential White",
+                category: "sneakers",
+                categoryLabel: "Sneakers",
+                price: 649.90,
+                oldPrice: 749.90,
+                badge: "BEST SELLER",
+                img: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?q=80&w=800&auto=format&fit=crop",
+                sizes: ["39", "40", "41", "42", "43"],
+                desc: "Silhueta clássica em couro premium granulado com solado cupsole de alta durabilidade e conforto anatômico."
+            },
+            {
+                id: 2,
+                name: "Hoodie Heavyweight Charcoal",
+                category: "outerwear",
+                categoryLabel: "Outerwear",
+                price: 389.90,
+                oldPrice: null,
+                badge: "NEW DROP",
+                img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=800&auto=format&fit=crop",
+                sizes: ["P", "M", "G", "GG"],
+                desc: "Moletom 480gsm 100% algodão penteado com modelagem boxy oversized, capuz estruturado e acabamento estonado."
+            },
+            {
+                id: 3,
+                name: "Runner Velocity Crimson",
+                category: "sneakers",
+                categoryLabel: "Sneakers",
+                price: 729.90,
+                oldPrice: null,
+                badge: "LIMITED",
+                img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop",
+                sizes: ["38", "39", "40", "41", "42"],
+                desc: "Mesh respirável de engenharia avançada combinado com amortecimento responsivo para uso urbano diário."
+            },
+            {
+                id: 4,
+                name: "Tee Boxy Studio Black",
+                category: "vestuario",
+                categoryLabel: "Vestuário",
+                price: 189.90,
+                oldPrice: 229.90,
+                badge: "-17%",
+                img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop",
+                sizes: ["P", "M", "G", "GG"],
+                desc: "Camiseta de malha pesada 280gsm com gola canelada grossa e caimento quadrado contemporâneo."
+            },
+            {
+                id: 5,
+                name: "Bomber Jacket Obsidian Leather",
+                category: "outerwear",
+                categoryLabel: "Outerwear",
+                price: 699.90,
+                oldPrice: null,
+                badge: "ARCHIVE",
+                img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop",
+                sizes: ["M", "G", "GG"],
+                desc: "Jaqueta estruturada com forro acetinado, zíper metálico bidirecional e bolsos utilitários internos."
+            },
+            {
+                id: 6,
+                name: "Court Retro Pastel Edition",
+                category: "sneakers",
+                categoryLabel: "Sneakers",
+                price: 689.90,
+                oldPrice: null,
+                badge: "NEW DROP",
+                img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=800&auto=format&fit=crop",
+                sizes: ["37", "38", "39", "40", "41"],
+                desc: "Painéis em camurça suave e couro sintético premium com paleta tonal contemporânea."
+            },
+            {
+                id: 7,
+                name: "Trench Overshirt Sand",
+                category: "outerwear",
+                categoryLabel: "Outerwear",
+                price: 459.90,
+                oldPrice: 529.90,
+                badge: "-13%",
+                img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800&auto=format&fit=crop",
+                sizes: ["P", "M", "G"],
+                desc: "Sobreposição leve em sarja encorpada repelente à água, ideal para composições em camadas."
+            },
+            {
+                id: 8,
+                name: "Knit Sweater Minimalist Cream",
+                category: "vestuario",
+                categoryLabel: "Vestuário",
+                price: 329.90,
+                oldPrice: null,
+                badge: null,
+                img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=800&auto=format&fit=crop",
+                sizes: ["P", "M", "G", "GG"],
+                desc: "Tricô de ponto fechado em fio de algodão macio com toque aveludado e caimento relaxado."
+            },
+            {
+                id: 9,
+                name: "Suede Low Earth Tone",
+                category: "sneakers",
+                categoryLabel: "Sneakers",
+                price: 579.90,
+                oldPrice: null,
+                badge: null,
+                img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=800&auto=format&fit=crop",
+                sizes: ["39", "40", "41", "42", "43"],
+                desc: "Construção minimalista em camurça legítima tom terroso com palmilha em EVA de alta densidade."
+            },
+            {
+                id: 10,
+                name: "Crossbody Bag Minimal Leather",
+                category: "acessorios",
+                categoryLabel: "Acessórios",
+                price: 289.90,
+                oldPrice: null,
+                badge: "ESSENTIAL",
+                img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop",
+                sizes: ["Único"],
+                desc: "Bolsa tiracolo compacta com alça ajustável, ferragens foscas e compartimento interno acolchoado."
+            },
+            {
+                id: 11,
+                name: "Cap Washed Twill Charcoal",
+                category: "acessorios",
+                categoryLabel: "Acessórios",
+                price: 149.90,
+                oldPrice: null,
+                badge: null,
+                img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?q=80&w=800&auto=format&fit=crop",
+                sizes: ["Único"],
+                desc: "Boné 6-panel em sarja lavada com aba curva estruturada e fivela metálica ajustável."
+            },
+            {
+                id: 12,
+                name: "Acetate Sunglasses Studio",
+                category: "acessorios",
+                categoryLabel: "Acessórios",
+                price: 259.90,
+                oldPrice: 299.90,
+                badge: "-13%",
+                img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop",
+                sizes: ["Único"],
+                desc: "Armação em acetato italiano esculpido à mão com lentes polarizadas proteção UV400."
+            }
+        ];
+
+        // Estado da Aplicação
+        let currentFilter = 'todos';
+        let currentSort = 'featured';
+        let searchQuery = '';
+        let wishlist = [];
+        let cart = [
+            { ...products[0], selectedSize: '41', qty: 1 } // Item inicial de demonstração na sacola
+        ];
+        let activeModalProduct = null;
+        let selectedModalSize = null;
+
+        // Formatação de Moeda
+        const formatBRL = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        // Renderizar Produtos
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            let filtered = products.filter(p => {
+                const matchesCat = currentFilter === 'todos' || p.category === currentFilter;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      p.categoryLabel.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            if (currentSort === 'low') filtered.sort((a, b) => a.price - b.price);
+            if (currentSort === 'high') filtered.sort((a, b) => b.price - a.price);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const isWished = wishlist.includes(p.id);
+                const installment = formatBRL(p.price / 6);
+
+                return `
+                <article class="product-card group flex flex-col animate-fade-up">
+                    <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-stoneBg mb-3.5 cursor-pointer" onclick="openModal(${p.id})">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover">
+                        
+                        ${p.badge ? `
+                        <span class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur-sm text-alabaster font-mono text-[10px] font-medium px-2.5 py-1 rounded-full tracking-wider uppercase">
+                            ${p.badge}
+                        </span>` : ''}
+
+                        <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" 
+                                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-alabaster/85 backdrop-blur-sm flex items-center justify-center text-xs hover:scale-110 transition ${isWished ? 'text-accent' : 'text-obsidian'}"
+                                aria-label="Favoritar">
+                            <i class="${isWished ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                        </button>
+
+                        <!-- Quick Actions Desktop -->
+                        <div class="quick-actions hidden md:flex absolute inset-x-3 bottom-3 gap-2">
+                            <button onclick="event.stopPropagation(); quickAdd(${p.id})" 
+                                    class="flex-1 bg-obsidian/95 backdrop-blur-md text-alabaster py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider hover:bg-obsidian transition">
+                                + Sacola
+                            </button>
+                            <button onclick="event.stopPropagation(); openModal(${p.id})" 
+                                    class="w-10 bg-alabaster/95 backdrop-blur-md text-obsidian rounded-full flex items-center justify-center hover:bg-white transition" title="Ver detalhes">
+                                <i class="fa-regular fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col flex-grow px-0.5">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-muted">${p.categoryLabel}</span>
+                        <h3 onclick="openModal(${p.id})" class="font-display font-semibold text-sm sm:text-base leading-snug mt-0.5 cursor-pointer hover:underline underline-offset-4">
+                            ${p.name}
+                        </h3>
+                        
+                        <div class="mt-auto pt-2 flex items-baseline gap-2 flex-wrap">
+                            <span class="font-mono font-semibold text-sm sm:text-base">${formatBRL(p.price)}</span>
+                            ${p.oldPrice ? `<span class="font-mono text-xs text-muted line-through">${formatBRL(p.oldPrice)}</span>` : ''}
+                        </div>
+                        <p class="text-[11px] text-muted mt-0.5">ou 6x de ${installment} s/ juros</p>
+
+                        <!-- Botão Mobile -->
+                        <button onclick="quickAdd(${p.id})" class="md:hidden mt-3 w-full border border-obsidian/20 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider hover:bg-obsidian hover:text-alabaster transition">
+                            Adicionar
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Filtros
+        function filterProducts(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-obsidian text-alabaster transition whitespace-nowrap';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stoneBg text-obsidian hover:bg-stone-300 transition whitespace-nowrap';
+                }
+            });
+            renderProducts();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => filterProducts(btn.dataset.filter));
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderProducts();
+        });
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            filterProducts('todos');
+        }
+
+        // Busca
+        const searchBar = document.getElementById('searchBarContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        document.getElementById('searchToggleBtn').addEventListener('click', () => {
+            searchBar.classList.toggle('hidden');
+            if (!searchBar.classList.contains('hidden')) searchInput.focus();
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+            if (searchQuery.length > 1) {
+                document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        document.getElementById('clearSearchBtn').addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            renderProducts();
+            searchBar.classList.add('hidden');
+        });
+
+        // Favoritos
+        function toggleWishlist(id) {
+            const idx = wishlist.indexOf(id);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast('Removido dos favoritos.');
+            } else {
+                wishlist.push(id);
+                showToast('Salvo nos favoritos!');
+            }
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+            renderProducts();
+        }
+
+        // Quick Add & Carrinho
+        let appliedCoupon = null;
+
+        function quickAdd(id) {
+            const product = products.find(p => p.id === id);
+            addToCart(product, product.sizes[0]);
+        }
+
+        function addToCart(product, size) {
+            const existing = cart.find(item => item.id === product.id && item.selectedSize === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, selectedSize: size, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} (${size}) adicionado à sacola.`);
+            openCart();
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            cart = [];
+            appliedCoupon = null;
+            updateCartUI();
+            showToast('Sacola esvaziada.');
+        }
+
+        function applyCoupon() {
+            const input = document.getElementById('couponInput');
+            const code = input.value.trim().toUpperCase();
+            if (!code) return showToast('Digite um código de cupom.');
+
+            if (code === 'DROP10' || code === 'IMPORTS10') {
+                appliedCoupon = { code, pct: 0.10 };
+                input.value = '';
+                updateCartUI();
+                showToast(`Cupom ${code} aplicado! 10% de desconto.`);
+            } else {
+                showToast('Cupom inválido. Tente DROP10.');
+            }
+        }
+
+        function removeCoupon() {
+            appliedCoupon = null;
+            updateCartUI();
+            showToast('Cupom removido.');
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const headerCount = document.getElementById('cartHeaderCount');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const discountRow = document.getElementById('couponDiscountRow');
+            const couponLabel = document.getElementById('couponCodeLabel');
+            const discountEl = document.getElementById('cartCouponDiscount');
+            const finalTotalEl = document.getElementById('cartFinalTotal');
+            const pixTotalEl = document.getElementById('cartPixTotal');
+            const freeText = document.getElementById('freeShippingText');
+            const freeBar = document.getElementById('freeShippingBar');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const discountVal = appliedCoupon ? subtotal * appliedCoupon.pct : 0;
+            const finalTotal = Math.max(subtotal - discountVal, 0);
+            const pixTotal = finalTotal * 0.95;
+
+            badge.textContent = totalItems;
+            headerCount.textContent = `${totalItems} ${totalItems === 1 ? 'item selecionado' : 'itens selecionados'}`;
+            subtotalEl.textContent = formatBRL(subtotal);
+            finalTotalEl.textContent = formatBRL(finalTotal);
+            pixTotalEl.textContent = formatBRL(pixTotal);
+
+            if (appliedCoupon && subtotal > 0) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                couponLabel.textContent = appliedCoupon.code;
+                discountEl.textContent = `- ${formatBRL(discountVal)}`;
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+
+            // Barra Frete Grátis (R$ 299)
+            const threshold = 299;
+            if (subtotal >= threshold) {
+                freeText.innerHTML = 'Você desbloqueou <span class="font-bold text-emerald-700">FRETE GRÁTIS</span>!';
+                freeBar.style.width = '100%';
+            } else {
+                const remaining = formatBRL(threshold - subtotal);
+                const pct = Math.min((subtotal / threshold) * 100, 100);
+                freeText.innerHTML = `Faltam <span class="font-bold">${remaining}</span> para Frete Grátis`;
+                freeBar.style.width = `${pct}%`;
+            }
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center text-center py-10 text-muted bg-white/50 rounded-2xl border border-black/5">
+                        <i class="fa-solid fa-bag-shopping text-2xl mb-2.5 opacity-40"></i>
+                        <p class="font-display text-base font-bold text-obsidian uppercase">Sua sacola está vazia</p>
+                        <p class="text-xs mt-1">Adicione itens abaixo ou explore o catálogo.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3.5 p-3 rounded-2xl bg-white/80 border border-black/5 shadow-sm">
+                        <img src="${item.img}" alt="${item.name}" class="w-20 h-24 object-cover rounded-xl bg-stoneBg flex-shrink-0">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <span class="font-mono text-[9px] uppercase tracking-widest text-muted">${item.categoryLabel}</span>
+                                    <h4 class="font-display font-bold text-sm leading-tight mt-0.5">${item.name}</h4>
+                                    <span class="inline-block font-mono text-[10px] text-obsidian/70 bg-stoneBg px-2 py-0.5 rounded-full mt-1">Tam: ${item.selectedSize}</span>
+                                </div>
+                                <button onclick="removeItem(${idx})" class="text-muted hover:text-accent text-xs p-1 transition" aria-label="Remover">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+
+                            <div class="flex justify-between items-center mt-2">
+                                <div class="inline-flex items-center bg-alabaster border border-black/10 rounded-full">
+                                    <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-xs hover:bg-stoneBg rounded-l-full transition">-</button>
+                                    <span class="font-mono text-xs px-2 font-medium">${item.qty}</span>
+                                    <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-xs hover:bg-stoneBg rounded-r-full transition">+</button>
+                                </div>
+                                <span class="font-mono text-sm font-bold">${formatBRL(item.price * item.qty)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderCartUpsell();
+        }
+
+        function renderCartUpsell() {
+            const upsellContainer = document.getElementById('cartUpsellContainer');
+            const upsellSection = document.getElementById('cartUpsellSection');
+            const suggestions = products
+                .filter(p => !cart.some(c => c.id === p.id))
+                .sort((a, b) => a.price - b.price)
+                .slice(0, 2);
+
+            if (suggestions.length === 0) {
+                upsellSection.classList.add('hidden');
+                return;
+            }
+
+            upsellSection.classList.remove('hidden');
+            upsellContainer.innerHTML = suggestions.map(s => `
+                <div class="p-2.5 rounded-2xl bg-white/70 border border-black/5 flex items-center gap-2.5">
+                    <img src="${s.img}" alt="${s.name}" class="w-12 h-14 object-cover rounded-xl bg-stoneBg flex-shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <h5 class="font-display font-semibold text-xs truncate">${s.name}</h5>
+                        <p class="font-mono text-[11px] text-muted mt-0.5">${formatBRL(s.price)}</p>
+                        <button onclick="quickAdd(${s.id})" class="mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-obsidian hover:text-accent transition">
+                            + Adicionar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Controle Drawer Sacola
+        const cartDrawer = document.getElementById('cartDrawer');
+        function openCart() {
+            cartDrawer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCart() {
+            cartDrawer.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+        document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+        document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+        function checkoutAction() {
+            if (cart.length === 0) {
+                showToast('Adicione itens à sacola primeiro.');
+                return;
+            }
+            closeCart();
+            showToast('Redirecionando para o checkout seguro...');
+        }
+
+        // Modal Quick View
+        const modal = document.getElementById('productModal');
+        function openModal(id) {
+            const p = products.find(item => item.id === id);
+            activeModalProduct = p;
+            selectedModalSize = p.sizes[0];
+
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalCategory').textContent = p.categoryLabel;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalPrice').textContent = formatBRL(p.price);
+            document.getElementById('modalPixPrice').innerHTML = `<i class="fa-brands fa-pix mr-1"></i>${formatBRL(p.price * 0.95)} no Pix`;
+            document.getElementById('modalInstallments').textContent = `ou 6x de ${formatBRL(p.price / 6)} s/ juros`;
+            document.getElementById('modalDesc').textContent = p.desc;
+
+            const badgeEl = document.getElementById('modalBadge');
+            if (p.badge) {
+                badgeEl.textContent = p.badge;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+
+            const oldPriceEl = document.getElementById('modalOldPrice');
+            if (p.oldPrice) {
+                oldPriceEl.textContent = formatBRL(p.oldPrice);
+                oldPriceEl.classList.remove('hidden');
+            } else {
+                oldPriceEl.classList.add('hidden');
+            }
+
+            document.getElementById('sizeGuideBox').classList.add('hidden');
+            updateModalWishBtn();
+            renderModalSizes();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateModalWishBtn() {
+            if (!activeModalProduct) return;
+            const btn = document.getElementById('modalWishBtn');
+            const isWished = wishlist.includes(activeModalProduct.id);
+            btn.innerHTML = `<i class="${isWished ? 'fa-solid text-accent' : 'fa-regular'} fa-heart text-base"></i>`;
+        }
+
+        function toggleModalWishlist() {
+            if (!activeModalProduct) return;
+            toggleWishlist(activeModalProduct.id);
+            updateModalWishBtn();
+        }
+
+        function toggleSizeGuide() {
+            document.getElementById('sizeGuideBox').classList.toggle('hidden');
+        }
+
+        function renderModalSizes() {
+            const container = document.getElementById('modalSizes');
+            container.innerHTML = activeModalProduct.sizes.map(size => `
+                <button onclick="selectModalSize('${size}')" 
+                        class="px-4 py-2 rounded-full font-mono text-xs font-medium border transition ${selectedModalSize === size ? 'bg-obsidian text-alabaster border-obsidian shadow-sm' : 'border-black/20 hover:border-obsidian bg-white/50'}">
+                    ${size}
+                </button>
+            `).join('');
+        }
+
+        function selectModalSize(size) {
+            selectedModalSize = size;
+            renderModalSizes();
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+        document.getElementById('modalAddBtn').addEventListener('click', () => {
+            if (activeModalProduct) {
+                addToCart(activeModalProduct, selectedModalSize);
+                closeModal();
+            }
+        });
+
+        // Menu Mobile
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        function closeMobileMenu() {
+            mobileDrawer.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            mobileDrawer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        document.getElementById('closeMobileMenuBtn').addEventListener('click', closeMobileMenu);
+        document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeMobileMenu);
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2800);
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Inscrição confirmada! Você receberá os próximos drops.');
+        }
+
+        function openLookbookToast() {
+            filterProducts('vestuario');
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicializar
+        renderProducts();
+        updateCartUI();
+    </script>
 </body>
 </html>
