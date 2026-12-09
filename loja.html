@@ -1,396 +1,1114 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AERO X - Sportswear Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AERO.X® — Swiss Engineered Sportswear</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mist: '#F3F5F8',
+                        surface: '#FFFFFF',
+                        labGray: '#E7EBF0',
+                        midnight: '#0A0F1C',
+                        steel: '#525E70',
+                        cobalt: '#0047FF',
+                        cobaltDark: '#0036C7',
+                        signal: '#FF4500',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
     
-    <!-- Fontes Modernas -->
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #050505;
-            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F3F5F8;
+            color: #0A0F1C;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Título Gigante no Fundo (Site) */
-        .big-text {
-            font-family: 'Archivo Black', sans-serif;
-            font-size: 18vw;
-            line-height: 0.8;
-            color: transparent;
-            -webkit-text-stroke: 2px #1a1a1a;
-            position: absolute;
-            top: 40%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            white-space: nowrap;
-            opacity: 0.3;
-            pointer-events: none;
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Grid técnico de laboratório */
+        .lab-grid {
+            background-image: 
+                linear-gradient(to right, rgba(10, 15, 28, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(10, 15, 28, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
         }
 
-        /* ESTILO DO PÔSTER CENTRAL (NOVO) */
-        .promo-poster {
-            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 50px rgba(204, 255, 0, 0.15);
-            border: 1px solid #333;
+        /* Palco do Tênis */
+        .studio-stage {
+            background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EAEEF4 65%, #DFE5EE 100%);
         }
 
-        /* Linhas de fundo do pôster (Estilo World Tennis) */
-        .poster-lines {
-            background-image: repeating-linear-gradient(
-                45deg,
-                transparent,
-                transparent 20px,
-                rgba(255, 255, 255, 0.03) 20px,
-                rgba(255, 255, 255, 0.03) 22px
-            );
-            position: absolute;
-            inset: 0;
-            z-index: 1;
+        .hero-shoe-img {
+            animation: floatClean 5.5s ease-in-out infinite;
+            filter: drop-shadow(0 28px 32px rgba(10, 15, 28, 0.18));
+            transition: opacity 0.3s ease, transform 0.4s ease;
         }
 
-        /* Tipografia do Pôster */
-        .poster-title {
-            font-family: 'Archivo Black', sans-serif;
-            line-height: 0.9;
-            text-transform: uppercase;
-            text-align: center;
-            z-index: 2; /* Atrás do tênis */
-            position: relative;
-        }
-
-        /* Tênis Flutuando (Frente do texto) */
-        .poster-shoe {
-            animation: float 5s ease-in-out infinite;
-            filter: drop-shadow(0 30px 40px rgba(0,0,0,0.9));
-            z-index: 10; /* Na frente do texto */
-            position: relative;
-            mix-blend-mode: normal; /* Normal aqui pois está dentro do poster */
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(-12deg) scale(1); }
-            50% { transform: translateY(-20px) rotate(-8deg) scale(1.05); }
-            100% { transform: translateY(0px) rotate(-12deg) scale(1); }
-        }
-
-        /* Vidro Dark */
-        .glass-panel {
-            background: rgba(20, 20, 20, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.3s ease;
-        }
-
-        /* Botão Neon */
-        .btn-neon {
-            background-color: #ccff00; 
-            color: black;
-            box-shadow: 0 0 25px rgba(204, 255, 0, 0.2);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .btn-neon:hover {
-            background-color: #d9ff33;
-            box-shadow: 0 0 50px rgba(204, 255, 0, 0.5);
-            transform: scale(1.02) translateY(-2px);
+        @keyframes floatClean {
+            0%, 100% { transform: translateY(0px) rotate(-6deg); }
+            50% { transform: translateY(-12px) rotate(-3deg); }
         }
 
         /* Cards de Produto */
+        .product-card {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
         .product-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(204, 255, 0, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(10, 15, 28, 0.1);
         }
-        .product-card:hover .product-img {
-            transform: scale(1.05);
+        .product-card img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        /* Marquee */
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 30s linear infinite;
-        }
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        .product-card:hover img {
+            transform: scale(1.06);
         }
 
-        /* Seletor */
-        .size-option:hover {
-            border-color: #ccff00;
-            color: #ccff00;
-            cursor: pointer;
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .size-selected {
-            background-color: #ccff00;
-            color: black;
-            border-color: #ccff00;
-            font-weight: 800;
-            box-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
-<body class="relative min-h-screen flex flex-col selection:bg-[#ccff00] selection:text-black">
+<body class="antialiased selection:bg-cobalt selection:text-white">
 
-    <!-- Faixa de Urgência Topo -->
-    <div class="fixed top-0 w-full bg-[#ccff00] text-black text-[10px] font-black py-2 marquee-container z-50 uppercase tracking-widest border-b border-black">
-        <div class="marquee-content">
-            ⚠️ LANÇAMENTO OFICIAL • FRETE GRÁTIS BRASIL • 5% OFF NO PIX • AERO X SERIES • COMPRA PROTEGIDA • ⚠️ LANÇAMENTO OFICIAL • FRETE GRÁTIS BRASIL • 5% OFF NO PIX •
+    <!-- Top Telemetry Bar -->
+    <div class="bg-midnight text-white text-[10px] sm:text-xs py-2.5 px-4 text-center font-mono tracking-[0.16em] uppercase">
+        AERO.X LABS · SERIES 01 &nbsp;|&nbsp; <span class="text-blue-300">FRETE GRÁTIS ACIMA DE R$ 499</span> &nbsp;|&nbsp; 5% OFF NO PIX
+    </div>
+
+    <!-- Header Glassmorphism Claro -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-midnight/10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-4">
+            
+            <div class="flex items-center gap-6">
+                <button id="mobileMenuBtn" class="md:hidden text-lg text-midnight hover:text-cobalt transition" aria-label="Menu">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+                <a href="#" class="font-display text-2xl font-bold tracking-tighter uppercase flex items-center gap-1">
+                    AERO<span class="text-cobalt">.X</span><span class="text-[10px] font-mono text-steel align-top ml-0.5">®</span>
+                </a>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.15em] text-steel">
+                <a href="#flagship" class="hover:text-midnight transition">Carbon Pro</a>
+                <a href="#engenharia" class="hover:text-midnight transition">Engenharia</a>
+                <a href="#catalogo" onclick="filterProducts('todos')" class="hover:text-midnight transition">Catálogo</a>
+                <a href="#lab" class="text-cobalt hover:text-cobaltDark transition">Aero Lab</a>
+            </nav>
+
+            <div class="flex items-center gap-3 sm:gap-5">
+                <button onclick="showToast('Você possui ' + wishlist.length + ' itens salvos.')" class="hidden sm:flex items-center gap-1.5 text-steel hover:text-midnight transition text-sm">
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="wishlistCount" class="font-mono text-[11px] bg-mist border border-midnight/10 text-midnight px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button id="cartOpenBtn" class="flex items-center gap-2.5 bg-midnight hover:bg-cobalt text-white transition px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
+                    <i class="fa-solid fa-bag-shopping text-xs"></i>
+                    <span class="hidden sm:inline">Sacola</span>
+                    <span id="cartBadge" class="font-mono bg-white text-midnight w-5 h-5 rounded-full flex items-center justify-center text-[11px]">1</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Swiss Athletic Lab) -->
+    <section id="flagship" class="relative py-10 lg:py-16 overflow-hidden border-b border-midnight/10 bg-white">
+        <div class="lab-grid absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <!-- Coluna 1: Editorial & Preço -->
+            <div class="lg:col-span-4 space-y-6 order-2 lg:order-1">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cobalt/10 border border-cobalt/20">
+                    <span class="w-2 h-2 rounded-full bg-cobalt animate-pulse"></span>
+                    <span class="font-mono text-[10px] text-cobalt uppercase tracking-[0.18em] font-semibold">Carbon Series · Launch 26</span>
+                </div>
+
+                <h1 class="font-display text-5xl sm:text-6xl font-bold uppercase tracking-tight leading-[0.94] text-midnight">
+                    Pure <br>
+                    Propulsion. <br>
+                    <span class="text-cobalt">Zero Weight.</span>
+                </h1>
+
+                <p class="text-steel text-sm sm:text-base leading-relaxed max-w-sm">
+                    Cabedal em malha AeroKnit 3D sem costuras combinado à placa de carbono inteiriça e espuma NitroFoam de retorno máximo.
+                </p>
+
+                <!-- Card de Preço Clean -->
+                <div class="bg-mist border border-midnight/10 rounded-2xl p-5 max-w-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-xs text-steel line-through">R$ 1.299,90</span>
+                        <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-midnight text-white">
+                            Edição Limitada
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-mono text-3xl sm:text-4xl font-bold text-midnight">R$ 899,90</span>
+                    </div>
+                    <div class="flex items-center gap-3 mt-2 text-xs text-steel">
+                        <span class="text-emerald-700 font-mono font-semibold"><i class="fa-brands fa-pix mr-1"></i>R$ 854,90 no Pix</span>
+                        <span>•</span>
+                        <span>10x R$ 89,99 s/ juros</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna 2: Estúdio Interativo + Modo Raio-X -->
+            <div class="lg:col-span-4 flex justify-center order-1 lg:order-2">
+                <div class="studio-stage w-full max-w-[440px] aspect-[4/4.5] rounded-3xl border border-midnight/10 relative flex flex-col justify-between p-6 overflow-hidden shadow-xl shadow-midnight/5">
+                    
+                    <!-- Topo Telemetria + Toggle Raio-X -->
+                    <div class="relative z-20 flex justify-between items-start gap-2">
+                        <div>
+                            <p class="font-display font-bold text-sm uppercase tracking-tight">Aero X Carbon Pro</p>
+                            <p id="heroColorLabel" class="font-mono text-[10px] text-cobalt font-semibold uppercase mt-0.5">GLACIER WHITE</p>
+                        </div>
+                        <button onclick="toggleXray()" id="xrayBtn" class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-white border border-midnight/15 hover:border-cobalt hover:text-cobalt transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>Raio-X</span>
+                        </button>
+                    </div>
+
+                    <!-- Palco Central (Imagem do Tênis) -->
+                    <div class="relative z-10 flex-1 flex items-center justify-center my-2">
+                        <img id="heroShoeImg" 
+                             src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Aero X Carbon Pro" 
+                             class="hero-shoe-img w-[92%] max-w-[340px] rounded-2xl object-cover">
+
+                        <!-- Overlay Modo Raio-X Técnico -->
+                        <div id="xrayOverlay" class="hidden absolute inset-0 bg-white/90 backdrop-blur-md rounded-2xl p-5 flex flex-col justify-center space-y-4 border border-cobalt/20 animate-fade-up">
+                            <div class="flex items-center justify-between border-b border-midnight/10 pb-2">
+                                <span class="font-mono text-[11px] font-bold uppercase text-cobalt">Telemetria Aero Lab</span>
+                                <span class="font-mono text-[10px] text-steel">ISO-9001 TESTED</span>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between font-mono text-[11px] mb-1">
+                                    <span>Retorno de Energia</span>
+                                    <span class="font-bold text-cobalt">94%</span>
+                                </div>
+                                <div class="w-full h-2 bg-labGray rounded-full overflow-hidden">
+                                    <div class="h-full bg-cobalt rounded-full" style="width: 94%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-mono text-[11px] mb-1">
+                                    <span>Absorção de Impacto</span>
+                                    <span class="font-bold text-cobalt">96%</span>
+                                </div>
+                                <div class="w-full h-2 bg-labGray rounded-full overflow-hidden">
+                                    <div class="h-full bg-midnight rounded-full" style="width: 96%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-mono text-[11px] mb-1">
+                                    <span>Respirabilidade 3D</span>
+                                    <span class="font-bold text-cobalt">91%</span>
+                                </div>
+                                <div class="w-full h-2 bg-labGray rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-600 rounded-full" style="width: 91%"></div>
+                                </div>
+                            </div>
+
+                            <p class="text-[11px] text-steel leading-relaxed pt-1">
+                                Placa inteiriça em fibra de carbono reduz a fadiga da panturrilha em até 18% após 10km.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Base Telemetria -->
+                    <div class="relative z-20 flex justify-between items-center font-mono text-[10px] text-steel border-t border-midnight/10 pt-3">
+                        <span>PESO: <strong class="text-midnight">198G</strong></span>
+                        <span>DROP: <strong class="text-midnight">8MM</strong></span>
+                        <span>SOLADO: <strong class="text-midnight">CARBON CORE</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna 3: Seletor de Cor (Troca Real), Tamanho e Compra -->
+            <div class="lg:col-span-4 flex flex-col lg:items-end order-3">
+                <div class="w-full max-w-sm bg-mist border border-midnight/10 rounded-3xl p-6 space-y-6">
+                    
+                    <!-- Seletor de Cor com Troca de Foto -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-midnight">Colorway</span>
+                            <span id="colorCountLabel" class="font-mono text-[10px] text-steel">3 edições</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button onclick="changeHeroColor('white', this)" class="color-switch active flex items-center gap-2 p-2 rounded-xl bg-white border-2 border-cobalt shadow-sm transition">
+                                <span class="w-4 h-4 rounded-full bg-slate-100 border border-slate-300 flex-shrink-0"></span>
+                                <span class="font-mono text-[10px] font-bold">Glacier</span>
+                            </button>
+                            <button onclick="changeHeroColor('cobalt', this)" class="color-switch flex items-center gap-2 p-2 rounded-xl bg-white border border-midnight/15 hover:border-midnight/40 transition">
+                                <span class="w-4 h-4 rounded-full bg-cobalt flex-shrink-0"></span>
+                                <span class="font-mono text-[10px] font-medium">Cobalt</span>
+                            </button>
+                            <button onclick="changeHeroColor('crimson', this)" class="color-switch flex items-center gap-2 p-2 rounded-xl bg-white border border-midnight/15 hover:border-midnight/40 transition">
+                                <span class="w-4 h-4 rounded-full bg-red-600 flex-shrink-0"></span>
+                                <span class="font-mono text-[10px] font-medium">Infrared</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Seletor de Tamanho -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-midnight">Tamanho (BR)</span>
+                            <button onclick="showToast('Forma anatômica padrão. Escolha sua numeração habitual.')" class="font-mono text-[10px] text-cobalt underline underline-offset-4 hover:text-cobaltDark">Guia de medidas</button>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2">
+                            <button onclick="selectHeroSize('38', this)" class="hero-size-btn py-2.5 rounded-xl bg-white border border-midnight/15 font-mono text-xs text-steel hover:border-midnight transition">38</button>
+                            <button onclick="selectHeroSize('39', this)" class="hero-size-btn py-2.5 rounded-xl bg-white border border-midnight/15 font-mono text-xs text-steel hover:border-midnight transition">39</button>
+                            <button onclick="selectHeroSize('40', this)" class="hero-size-btn py-2.5 rounded-xl bg-midnight border border-midnight font-mono text-xs font-bold text-white shadow-sm transition">40</button>
+                            <button onclick="selectHeroSize('41', this)" class="hero-size-btn py-2.5 rounded-xl bg-white border border-midnight/15 font-mono text-xs text-steel hover:border-midnight transition">41</button>
+                            <button onclick="selectHeroSize('42', this)" class="hero-size-btn py-2.5 rounded-xl bg-white border border-midnight/15 font-mono text-xs text-steel hover:border-midnight transition">42</button>
+                        </div>
+                    </div>
+
+                    <!-- Botão Comprar -->
+                    <button onclick="addHeroToCart()" class="w-full bg-cobalt hover:bg-cobaltDark text-white py-4 rounded-full font-display font-bold text-xs uppercase tracking-[0.15em] transition flex items-center justify-center gap-2.5 shadow-lg shadow-cobalt/25 group">
+                        Adicionar à Sacola
+                        <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+
+                    <!-- Trust Micro-Strip -->
+                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-midnight/10 font-mono text-[10px] text-steel">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-truck-fast text-cobalt"></i>
+                            Envio em 24h úteis
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-left text-cobalt"></i>
+                            30 dias para testar
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção Interativa de Engenharia (Aero Lab Anatomy) -->
+    <section id="engenharia" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-cobalt font-semibold">Engenharia Aplicada</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">Anatomia da Performance</h2>
+            </div>
+            <p class="text-sm text-steel max-w-md">Clique nas camadas abaixo para explorar como cada componente trabalha na sua corrida.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Abas de Camadas -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+                <button onclick="selectTechLayer(0, this)" class="tech-tab text-left p-5 rounded-2xl bg-white border-2 border-cobalt shadow-sm transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] font-bold text-cobalt uppercase">01 / Cabedal</span>
+                        <i class="fa-solid fa-wind text-cobalt"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase mt-1">Malha AeroKnit 3D</h3>
+                    <p class="text-xs text-steel mt-1">Fios monofilamento microperfurados que eliminam pontos de fricção.</p>
+                </button>
+
+                <button onclick="selectTechLayer(1, this)" class="tech-tab text-left p-5 rounded-2xl bg-white/70 border border-midnight/10 hover:bg-white transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] font-bold text-steel uppercase">02 / Propulsão</span>
+                        <i class="fa-solid fa-layer-group text-steel"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase mt-1">Placa Carbon Core™</h3>
+                    <p class="text-xs text-steel mt-1">Fibra de carbono bidirecional para transição rápida do calcanhar aos dedos.</p>
+                </button>
+
+                <button onclick="selectTechLayer(2, this)" class="tech-tab text-left p-5 rounded-2xl bg-white/70 border border-midnight/10 hover:bg-white transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] font-bold text-steel uppercase">03 / Entressola</span>
+                        <i class="fa-solid fa-bolt text-steel"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold uppercase mt-1">Espuma NitroFoam</h3>
+                    <p class="text-xs text-steel mt-1">Composto injetado com nitrogênio superleve e resiliência extrema.</p>
+                </button>
+            </div>
+
+            <!-- Painel Dinâmico de Dados -->
+            <div class="lg:col-span-7 bg-white border border-midnight/10 rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-sm">
+                <div>
+                    <div class="flex items-center justify-between pb-6 border-b border-midnight/10">
+                        <div>
+                            <span id="techBadge" class="font-mono text-[10px] uppercase tracking-widest bg-cobalt/10 text-cobalt px-3 py-1 rounded-full font-semibold">CAMADA 01 · RESPIRABILIDADE</span>
+                            <h3 id="techTitle" class="font-display text-2xl sm:text-3xl font-bold uppercase mt-3">Malha AeroKnit 3D Sem Costuras</h3>
+                        </div>
+                    </div>
+
+                    <p id="techDesc" class="text-steel text-sm sm:text-base leading-relaxed mt-6">
+                        Desenvolvida com mapeamento térmico de atletas de elite, a trama AeroKnit libera o excesso de calor instantaneamente mantendo o ajuste anatômico firme nas curvas de alta velocidade.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 mt-10 pt-6 border-t border-midnight/10">
+                    <div>
+                        <span class="font-mono text-[10px] text-steel uppercase block">Eficiência</span>
+                        <p id="techStat1" class="font-display text-2xl sm:text-3xl font-bold text-cobalt mt-1">+38%</p>
+                        <span id="techLabel1" class="text-[11px] text-steel">Fluxo de ar</span>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] text-steel uppercase block">Peso Médio</span>
+                        <p id="techStat2" class="font-display text-2xl sm:text-3xl font-bold text-midnight mt-1">42g</p>
+                        <span id="techLabel2" class="text-[11px] text-steel">No cabedal</span>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] text-steel uppercase block">Durabilidade</span>
+                        <p id="techStat3" class="font-display text-2xl sm:text-3xl font-bold text-midnight mt-1">800km</p>
+                        <span id="techLabel3" class="text-[11px] text-steel">Testado em pista</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Produtos -->
+    <section id="catalogo" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-midnight/10 mb-8">
+            <div>
+                <span class="font-mono text-[11px] text-cobalt uppercase tracking-[0.2em] font-semibold">Performance Store</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight mt-1">Equipamentos Selecionados</h2>
+            </div>
+
+            <!-- Filtros -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+                <button data-filter="todos" class="filter-btn px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-midnight text-white font-bold transition whitespace-nowrap">Todos</button>
+                <button data-filter="calcados" class="filter-btn px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-white border border-midnight/10 text-steel hover:text-midnight transition whitespace-nowrap">Calçados</button>
+                <button data-filter="vestuario" class="filter-btn px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-white border border-midnight/10 text-steel hover:text-midnight transition whitespace-nowrap">Vestuário</button>
+                <button data-filter="acessorios" class="filter-btn px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-white border border-midnight/10 text-steel hover:text-midnight transition whitespace-nowrap">Acessórios</button>
+            </div>
+        </div>
+
+        <!-- Grid Produtos (Injetado via JS) -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Banner Editorial Aero Lab (Contraste Limpo) -->
+    <section id="lab" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-20">
+        <div class="rounded-3xl overflow-hidden bg-midnight text-white grid grid-cols-1 lg:grid-cols-12 items-center shadow-xl">
+            <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16">
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-blue-300">Aero.X Run Club</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[1.02] mt-3 mb-4">
+                    Projetado Para <br>Quebrar Recordes.
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed mb-8">
+                    Equipamentos testados em laboratório para corredores e atletas híbridos que exigem leveza extrema, estética limpa e durabilidade real.
+                </p>
+                <a href="#catalogo" class="inline-flex items-center gap-2 bg-white hover:bg-cobalt hover:text-white text-midnight px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition">
+                    Ver Linha Completa
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+            <div class="lg:col-span-6 h-72 sm:h-96 lg:h-[440px] relative">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="Aero Lab Training" class="w-full h-full object-cover opacity-85">
+                <div class="absolute inset-0 bg-gradient-to-t from-midnight via-transparent to-transparent lg:bg-gradient-to-r lg:from-midnight lg:to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Claro Refinado -->
+    <footer class="bg-white border-t border-midnight/10 pt-14 pb-10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-midnight/10">
+                <div class="md:col-span-5">
+                    <a href="#" class="font-display text-2xl font-bold tracking-tighter uppercase">
+                        AERO<span class="text-cobalt">.X</span>®
+                    </a>
+                    <p class="text-steel text-sm max-w-sm mt-3 mb-6 leading-relaxed">
+                        Engenharia esportiva de alta performance com design suíço minimalista. Envio expresso para todo o Brasil.
+                    </p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2 max-w-sm">
+                        <input type="email" required placeholder="Seu melhor e-mail" class="w-full bg-mist border border-midnight/15 rounded-full px-4 py-2.5 text-xs text-midnight placeholder:text-steel focus:outline-none focus:border-cobalt">
+                        <button type="submit" class="bg-midnight hover:bg-cobalt text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition whitespace-nowrap">
+                            Entrar
+                        </button>
+                    </form>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h4 class="font-mono text-[11px] uppercase tracking-widest text-steel mb-4">Navegar</h4>
+                    <ul class="space-y-2.5 text-sm text-midnight/80">
+                        <li><a href="#flagship" class="hover:text-cobalt transition">Carbon Pro</a></li>
+                        <li><a href="#engenharia" class="hover:text-cobalt transition">Engenharia</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('calcados')" class="hover:text-cobalt transition">Calçados</a></li>
+                        <li><a href="#catalogo" onclick="filterProducts('vestuario')" class="hover:text-cobalt transition">Vestuário</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h4 class="font-mono text-[11px] uppercase tracking-widest text-steel mb-4">Suporte</h4>
+                    <ul class="space-y-2.5 text-sm text-midnight/80">
+                        <li><a href="#" onclick="showToast('Envio expresso em até 24h úteis.'); return false;" class="hover:text-cobalt transition">Entregas</a></li>
+                        <li><a href="#" onclick="showToast('Teste por 30 dias. Troca gratuita.'); return false;" class="hover:text-cobalt transition">Garantia 30 Dias</a></li>
+                        <li><a href="#" onclick="showToast('Atendimento técnico via WhatsApp.'); return false;" class="hover:text-cobalt transition">Concierge</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-mono text-[11px] uppercase tracking-widest text-steel mb-4">Redes &amp; Pagamento</h4>
+                    <div class="flex gap-3 mb-6">
+                        <a href="#" class="w-9 h-9 rounded-full border border-midnight/15 flex items-center justify-center text-steel hover:text-white hover:bg-cobalt hover:border-cobalt transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full border border-midnight/15 flex items-center justify-center text-steel hover:text-white hover:bg-cobalt hover:border-cobalt transition"><i class="fa-brands fa-strava"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full border border-midnight/15 flex items-center justify-center text-steel hover:text-white hover:bg-cobalt hover:border-cobalt transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                    <div class="flex gap-3 text-xl text-steel">
+                        <i class="fa-brands fa-pix"></i>
+                        <i class="fa-brands fa-cc-visa"></i>
+                        <i class="fa-brands fa-cc-mastercard"></i>
+                        <i class="fa-brands fa-apple-pay"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-steel">
+                <p>&copy; 2026 AERO.X® SPORTSWEAR LAB. TODOS OS DIREITOS RESERVADOS.</p>
+                <p class="font-mono text-[10px] tracking-widest">SWISS PERFORMANCE LAB</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+        <div id="mobileBackdrop" class="absolute inset-0 bg-midnight/40 backdrop-blur-sm"></div>
+        <div class="relative w-72 max-w-[85%] bg-white h-full p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-midnight/10">
+                    <span class="font-display text-2xl font-bold uppercase">AERO<span class="text-cobalt">.X</span></span>
+                    <button id="closeMobileBtn" class="text-steel hover:text-midnight text-lg"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <ul class="mt-6 space-y-4 font-display text-xl uppercase">
+                    <li><a href="#flagship" onclick="closeMobileMenu()" class="block py-1">Carbon Pro</a></li>
+                    <li><a href="#engenharia" onclick="closeMobileMenu()" class="block py-1">Engenharia</a></li>
+                    <li><a href="#catalogo" onclick="filterProducts('todos'); closeMobileMenu()" class="block py-1">Catálogo</a></li>
+                    <li><a href="#lab" onclick="closeMobileMenu()" class="block py-1 text-cobalt">Aero Lab</a></li>
+                </ul>
+            </div>
+            <p class="font-mono text-[10px] text-steel uppercase tracking-widest">Aero.X Performance Lab</p>
         </div>
     </div>
 
-    <!-- Navbar -->
-    <nav class="fixed top-8 w-full px-8 py-6 flex justify-between items-center z-40 bg-gradient-to-b from-[#050505] to-transparent">
-        <div class="text-2xl font-black italic tracking-tighter cursor-pointer">AERO<span class="text-[#ccff00]">.X</span></div>
-        
-        <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest text-gray-500">
-            <a href="#" class="hover:text-white transition">Masculino</a>
-            <a href="#" class="hover:text-white transition">Feminino</a>
-            <a href="#" class="text-[#ccff00] transition">Lançamentos</a>
-        </div>
+    <!-- Drawer da Sacola (Clean Lab) -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div id="cartBackdrop" class="absolute inset-0 bg-midnight/45 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-mist shadow-2xl flex flex-col">
+            <!-- Header -->
+            <div class="px-6 py-5 border-b border-midnight/10 bg-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-cobalt text-white flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold uppercase leading-none">Sua Sacola</h3>
+                        <p id="cartHeaderCount" class="font-mono text-[10px] text-steel uppercase mt-1">1 item</p>
+                    </div>
+                </div>
+                <button id="cartCloseBtn" class="w-9 h-9 rounded-full bg-mist hover:bg-midnight hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
 
-        <div class="flex items-center gap-6">
-            <div class="relative cursor-pointer group">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white group-hover:text-[#ccff00] transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                <span class="absolute -top-1 -right-2 bg-white text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center group-hover:bg-[#ccff00]">1</span>
+            <!-- Barra Frete Grátis -->
+            <div class="px-6 py-3.5 bg-white/70 border-b border-midnight/5">
+                <p id="freeShippingText" class="text-xs text-center mb-2 text-midnight"></p>
+                <div class="w-full h-1.5 bg-labGray rounded-full overflow-hidden">
+                    <div id="freeShippingBar" class="h-full bg-cobalt rounded-full transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- Lista de Itens -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+            <!-- Footer Sacola -->
+            <div class="p-6 border-t border-midnight/10 bg-white space-y-4">
+                <div class="flex gap-2">
+                    <input id="couponInput" type="text" placeholder="Cupom (ex: AERO10)" class="flex-1 bg-mist border border-midnight/15 rounded-full px-4 py-2 text-xs font-mono uppercase placeholder:normal-case placeholder:font-sans focus:outline-none focus:border-cobalt">
+                    <button onclick="applyCoupon()" class="px-4 py-2 rounded-full border border-midnight text-midnight text-[11px] font-bold uppercase tracking-wider hover:bg-midnight hover:text-white transition">Aplicar</button>
+                </div>
+
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-between text-steel">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal" class="font-mono">R$ 0,00</span>
+                    </div>
+                    <div id="couponDiscountRow" class="hidden justify-between text-cobalt font-semibold">
+                        <span>Cupom (<span id="couponCodeLabel" class="font-mono"></span>)</span>
+                        <span id="cartCouponDiscount" class="font-mono">- R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-midnight font-bold text-sm pt-1.5 border-t border-midnight/10">
+                        <span>Total</span>
+                        <span id="cartFinalTotal" class="font-mono">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-emerald-700 font-semibold text-xs bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                        <span><i class="fa-brands fa-pix mr-1.5"></i>No Pix (5% OFF)</span>
+                        <span id="cartPixTotal" class="font-mono">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button onclick="checkoutAction()" class="w-full bg-cobalt hover:bg-cobaltDark text-white py-4 rounded-full text-xs font-bold uppercase tracking-widest transition flex items-center justify-center gap-2 shadow-lg shadow-cobalt/20">
+                    Finalizar Pedido <i class="fa-solid fa-lock text-[10px]"></i>
+                </button>
             </div>
         </div>
-    </nav>
+    </div>
 
-    <!-- HERO SECTION -->
-    <section class="min-h-screen flex flex-col lg:flex-row items-center justify-center relative w-full px-6 lg:px-12 pt-20">
-        
-        <!-- Texto Gigante Fundo (Site) -->
-        <div class="big-text select-none" id="bgText">AERO SPEED</div>
-
-        <!-- Coluna Esquerda: Texto -->
-        <div class="w-full lg:w-1/3 z-20 space-y-6 order-2 lg:order-1 mt-12 lg:mt-0">
-            <div>
-                <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full border border-[#ccff00]/30 bg-[#ccff00]/5">
-                    <span class="w-2 h-2 bg-[#ccff00] rounded-full animate-pulse"></span>
-                    <span class="text-[#ccff00] text-[10px] font-bold uppercase tracking-widest">Nova Coleção 2025</span>
-                </div>
-                <h1 class="text-5xl lg:text-7xl font-black italic leading-[0.9] uppercase transform -skew-x-6">
-                    Mude o <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ccff00] to-green-600">Jogo.</span>
-                </h1>
-                <p class="text-gray-400 mt-6 max-w-sm text-sm leading-relaxed border-l-2 border-[#ccff00] pl-4">
-                    Performance de elite. Cabedal em malha respirável e solado com placa de carbono para propulsão máxima.
-                </p>
-            </div>
-
-            <!-- Preço -->
-            <div class="glass-panel p-6 rounded-xl max-w-sm border-l-4 border-[#ccff00]">
-                <div class="flex justify-between items-center mb-1">
-                    <span class="text-gray-500 text-xs font-bold line-through">DE R$ 1.299,90</span>
-                    <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase animate-pulse">Oferta Relâmpago</span>
-                </div>
-                <div class="flex items-baseline gap-1">
-                    <span class="text-sm text-gray-400">R$</span>
-                    <span class="text-5xl font-black text-white tracking-tighter">699</span>
-                    <span class="text-xl font-bold text-gray-400">,90</span>
-                </div>
-                <div class="mt-2 text-[10px] text-gray-400">
-                    Em até 10x de R$ 69,99 sem juros
-                </div>
-            </div>
-        </div>
-
-        <!-- Coluna Central: O PÔSTER COMPLETO (Baseado na referência) -->
-        <div class="w-full lg:w-1/3 flex flex-col items-center justify-center z-30 relative order-1 lg:order-2 h-[500px]">
-            
-            <!-- O Container do Pôster (Quadrado) -->
-            <div class="promo-poster w-full max-w-[450px] aspect-square flex flex-col items-center justify-center p-4 rounded-lg transform -rotate-2 hover:rotate-0 transition duration-500">
-                
-                <!-- Linhas de Fundo -->
-                <div class="poster-lines"></div>
-
-                <!-- Texto Atrás do Tênis -->
-                <div class="poster-title mt-[-20px]">
-                    <div class="bg-red-600 text-white text-xs font-bold px-4 py-1 inline-block rounded-full mb-2 tracking-widest">SPOILER</div>
-                    <div class="text-white text-5xl font-black tracking-tighter">TOTAL<br>BLACK</div>
-                    <div class="text-[#ccff00] text-[140px] leading-[0.75] font-black -mt-2">50<span class="text-4xl align-top">%</span></div>
-                    <div class="text-white text-sm font-bold tracking-[0.5em] mt-2">DE DESCONTO</div>
-                </div>
-
-                <!-- Tênis Flutuando (Por cima do texto) -->
-                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=800&auto=format&fit=crop" 
-                     alt="Tênis AERO X" 
-                     class="poster-shoe w-[110%] max-w-[500px] object-cover absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                     style="mix-blend-mode: screen;"> <!-- mix-blend tira o fundo preto da imagem pra integrar -->
-            </div>
-
-        </div>
-
-        <!-- Coluna Direita: Compra -->
-        <div class="w-full lg:w-1/3 z-20 flex flex-col items-start lg:items-end space-y-8 order-3 mt-10 lg:mt-0">
-            
-            <!-- Tamanho -->
-            <div class="w-full max-w-xs bg-white/5 p-4 rounded-xl border border-white/5">
-                <div class="flex justify-between items-center mb-3">
-                    <p class="text-xs font-bold text-gray-300 uppercase">Tamanho (BR)</p>
-                    <span class="text-[10px] text-[#ccff00] underline cursor-pointer">Guia de medidas</span>
-                </div>
-                <div class="grid grid-cols-5 gap-2">
-                    <div class="size-option border border-gray-700 rounded text-center py-2 text-xs font-bold text-gray-500 hover:bg-gray-800 transition">38</div>
-                    <div class="size-option border border-gray-700 rounded text-center py-2 text-xs font-bold text-gray-500 hover:bg-gray-800 transition">39</div>
-                    <div class="size-option size-selected rounded text-center py-2 text-xs transition">40</div>
-                    <div class="size-option border border-gray-700 rounded text-center py-2 text-xs font-bold text-gray-500 hover:bg-gray-800 transition">41</div>
-                    <div class="size-option border border-gray-700 rounded text-center py-2 text-xs font-bold text-gray-500 hover:bg-gray-800 transition">42</div>
-                </div>
-            </div>
-
-            <!-- Botão -->
-            <button class="w-full max-w-xs btn-neon py-4 rounded-xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 group shadow-[0_0_20px_rgba(204,255,0,0.2)]">
-                Comprar Agora
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
+    <!-- Modal Quick View (Clean Lab) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="modalBackdrop" class="absolute inset-0 bg-midnight/50 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 animate-fade-up border border-midnight/10">
+            <button id="closeModalBtn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 border border-midnight/10 flex items-center justify-center hover:bg-midnight hover:text-white transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
             </button>
 
-            <!-- Garantias -->
-            <div class="grid grid-cols-2 gap-4 w-full max-w-xs">
-                <div class="flex items-center gap-2 text-[10px] text-gray-400">
-                    <div class="w-6 h-6 rounded-full bg-gray-800 flex items-center justify-center">🛡️</div>
-                    Garantia de 30 dias
+            <div class="bg-mist aspect-square md:aspect-auto">
+                <img id="modalImg" src="" alt="Produto" class="w-full h-full object-cover">
+            </div>
+
+            <div class="p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <span id="modalCategory" class="font-mono text-[10px] uppercase tracking-widest text-cobalt font-semibold"></span>
+                    <h3 id="modalTitle" class="font-display text-2xl font-bold uppercase mt-1 leading-tight text-midnight"></h3>
+                    <p id="modalPrice" class="font-mono text-2xl font-bold mt-3 text-midnight"></p>
+                    <p id="modalPixPrice" class="font-mono text-xs text-emerald-700 font-semibold mt-1"></p>
+                    <p id="modalDesc" class="text-xs sm:text-sm text-steel leading-relaxed mt-4 border-t border-midnight/10 pt-4"></p>
+
+                    <div class="mt-5">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-midnight font-semibold block mb-2.5">Tamanho:</span>
+                        <div id="modalSizes" class="flex flex-wrap gap-2"></div>
+                    </div>
                 </div>
-                <div class="flex items-center gap-2 text-[10px] text-gray-400">
-                    <div class="w-6 h-6 rounded-full bg-gray-800 flex items-center justify-center">🚀</div>
-                    Entrega em 24h
-                </div>
+
+                <button id="modalAddBtn" class="mt-7 w-full bg-cobalt hover:bg-cobaltDark text-white py-4 rounded-full text-xs font-bold uppercase tracking-widest transition shadow-md shadow-cobalt/20">
+                    Adicionar à Sacola
+                </button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- SEÇÃO DE PRODUTOS / CATÁLOGO -->
-    <section class="relative z-20 py-20 px-6 lg:px-12 bg-[#050505]">
-        
-        <div class="flex justify-between items-end mb-10 border-b border-gray-800 pb-4">
-            <div>
-                <h2 class="text-3xl lg:text-4xl font-black italic uppercase text-white">Destaques da <span class="text-[#ccff00]">Semana</span></h2>
-                <p class="text-gray-400 text-sm mt-2">Os itens mais desejados pelos atletas.</p>
-            </div>
-            <button class="hidden md:block text-sm font-bold text-[#ccff00] hover:text-white transition uppercase tracking-widest">
-                Ver Tudo →
-            </button>
-        </div>
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-midnight text-white px-5 py-3 rounded-full shadow-2xl text-xs font-semibold tracking-wide flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-blue-400"></i>
+        <span id="toastMsg"></span>
+    </div>
 
-        <!-- Grid de Produtos -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <!-- Produto 1 (IMAGEM CORRIGIDA) -->
-            <div class="product-card glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
-                <span class="absolute top-3 right-3 bg-[#ccff00] text-black text-[10px] font-bold px-2 py-1 rounded z-10">NOVO</span>
-                <div class="h-64 overflow-hidden relative">
-                    <!-- Nova Imagem: Nike Vermelho Street (link confiável) -->
-                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop" 
-                         class="product-img w-full h-full object-cover transition duration-500 opacity-80 group-hover:opacity-100" alt="Tênis Urbano">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-white text-lg">Aero Street V2</h3>
-                    <p class="text-xs text-gray-400 mb-3">Running / Lifestyle</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-[#ccff00] font-bold">R$ 499,90</span>
-                        <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-[#ccff00] transition">+</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Produto 2 -->
-            <div class="product-card glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
-                <div class="h-64 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop" 
-                         class="product-img w-full h-full object-cover transition duration-500 opacity-80 group-hover:opacity-100" alt="Roupa Fitness">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-white text-lg">Conjunto Tech Fit</h3>
-                    <p class="text-xs text-gray-400 mb-3">Compressão Alta</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-[#ccff00] font-bold">R$ 189,90</span>
-                        <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-[#ccff00] transition">+</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Produto 3 -->
-            <div class="product-card glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
-                <span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded z-10">-20%</span>
-                <div class="h-64 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop" 
-                         class="product-img w-full h-full object-cover transition duration-500 opacity-80 group-hover:opacity-100" alt="Relógio">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-white text-lg">Watch Pro GT</h3>
-                    <p class="text-xs text-gray-400 mb-3">Monitor Cardíaco</p>
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-xs text-gray-500 line-through block">R$ 899</span>
-                            <span class="text-[#ccff00] font-bold">R$ 719,90</span>
-                        </div>
-                        <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-[#ccff00] transition">+</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Produto 4 -->
-            <div class="product-card glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
-                <div class="h-64 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=600&auto=format&fit=crop" 
-                         class="product-img w-full h-full object-cover transition duration-500 opacity-80 group-hover:opacity-100" alt="Camiseta">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-white text-lg">T-Shirt Carbon</h3>
-                    <p class="text-xs text-gray-400 mb-3">Dry-Fit Technology</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-[#ccff00] font-bold">R$ 89,90</span>
-                        <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-[#ccff00] transition">+</div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Footer Simples -->
-    <footer class="py-8 text-center text-gray-600 text-xs border-t border-gray-900">
-        <p>© 2025 AERO X SPORTSWEAR. TODOS OS DIREITOS RESERVADOS.</p>
-    </footer>
-
-    <!-- Script de Parallax e Tamanhos -->
     <script>
-        document.addEventListener('mousemove', (e) => {
-            const x = (window.innerWidth - e.pageX * 2) / 100;
-            const y = (window.innerHeight - e.pageY * 2) / 100;
-            const text = document.getElementById('bgText');
-            text.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+        const heroEditions = {
+            white: {
+                label: "GLACIER WHITE",
+                img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1000&auto=format&fit=crop"
+            },
+            cobalt: {
+                label: "COBALT RACE",
+                img: "https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1000&auto=format&fit=crop"
+            },
+            crimson: {
+                label: "INFRARED PULSE",
+                img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop"
+            }
+        };
+
+        const techLayers = [
+            {
+                badge: "CAMADA 01 · RESPIRABILIDADE",
+                title: "Malha AeroKnit 3D Sem Costuras",
+                desc: "Desenvolvida com mapeamento térmico de atletas de elite, a trama AeroKnit libera o excesso de calor instantaneamente mantendo o ajuste anatômico firme nas curvas de alta velocidade.",
+                s1: "+38%", l1: "Fluxo de ar",
+                s2: "42g", l2: "No cabedal",
+                s3: "800km", l3: "Testado em pista"
+            },
+            {
+                badge: "CAMADA 02 · PROPULSÃO",
+                title: "Placa Carbon Core™ Bidirecional",
+                desc: "Lâmina inteiriça de fibra de carbono moldada em autoclave que atua como uma mola responsiva, reduzindo a perda de energia e acelerando a transição da passada.",
+                s1: "94%", l1: "Retorno elástico",
+                s2: "1.2mm", l2: "Espessura",
+                s3: "-18%", l3: "Fadiga muscular"
+            },
+            {
+                badge: "CAMADA 03 · AMORTECIMENTO",
+                title: "Entressola NitroFoam Supercrítica",
+                desc: "Espuma de dupla densidade infundida com nitrogênio para absorver impactos severos no asfalto sem perder a firmeza necessária para sprints e mudanças de direção.",
+                s1: "-34%", l1: "Impacto articular",
+                s2: "8mm", l2: "Drop biomecânico",
+                s3: "198g", l3: "Peso total do par"
+            }
+        ];
+
+        const products = [
+            {
+                id: 1,
+                name: "Aero Velocity Crimson",
+                category: "calcados",
+                categoryLabel: "Calçados",
+                price: 649.90,
+                oldPrice: 749.90,
+                badge: "NOVO",
+                img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop",
+                sizes: ["38", "39", "40", "41", "42"],
+                desc: "Tênis de rodagem rápida com entressola NitroFoam e cabedal ultraleve."
+            },
+            {
+                id: 2,
+                name: "Conjunto Tech Fit Pro",
+                category: "vestuario",
+                categoryLabel: "Vestuário",
+                price: 289.90,
+                oldPrice: null,
+                badge: "TECH FIT",
+                img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop",
+                sizes: ["P", "M", "G", "GG"],
+                desc: "Compressão ergonômica com controle térmico para treinos intensos."
+            },
+            {
+                id: 3,
+                name: "Watch Pro GT Titanium",
+                category: "acessorios",
+                categoryLabel: "Acessórios",
+                price: 719.90,
+                oldPrice: 899.90,
+                badge: "-20%",
+                img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop",
+                sizes: ["42mm", "46mm"],
+                desc: "GPS multibanda de alta precisão, sensor óptico avançado e caixa em titânio."
+            },
+            {
+                id: 4,
+                name: "T-Shirt Carbon Dry",
+                category: "vestuario",
+                categoryLabel: "Vestuário",
+                price: 149.90,
+                oldPrice: null,
+                badge: null,
+                img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=800&auto=format&fit=crop",
+                sizes: ["P", "M", "G", "GG"],
+                desc: "Tecido perfurado a laser com secagem instantânea e zero retenção de suor."
+            },
+            {
+                id: 5,
+                name: "Court Nitro Essential",
+                category: "calcados",
+                categoryLabel: "Calçados",
+                price: 599.90,
+                oldPrice: null,
+                badge: "BEST SELLER",
+                img: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?q=80&w=800&auto=format&fit=crop",
+                sizes: ["38", "39", "40", "41", "42", "43"],
+                desc: "Silhueta clean para treino funcional e uso urbano diário com amortecimento interno."
+            },
+            {
+                id: 6,
+                name: "Aero Backpack 24L",
+                category: "acessorios",
+                categoryLabel: "Acessórios",
+                price: 349.90,
+                oldPrice: null,
+                badge: "WATERPROOF",
+                img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=800&auto=format&fit=crop",
+                sizes: ["24L"],
+                desc: "Nylon balístico repelente à água com compartimento ventilado para tênis."
+            },
+            {
+                id: 7,
+                name: "Pace Sunglasses UV400",
+                category: "acessorios",
+                categoryLabel: "Acessórios",
+                price: 259.90,
+                oldPrice: 299.90,
+                badge: "28G",
+                img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop",
+                sizes: ["Único"],
+                desc: "Armação ultraleve antideslizante com lentes polarizadas de alto contraste."
+            },
+            {
+                id: 8,
+                name: "Trainer Cloud White",
+                category: "calcados",
+                categoryLabel: "Calçados",
+                price: 689.90,
+                oldPrice: null,
+                badge: "LIMITED",
+                img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=800&auto=format&fit=crop",
+                sizes: ["38", "39", "40", "41", "42"],
+                desc: "Equilíbrio perfeito entre estabilidade lateral e resposta rápida no asfalto."
+            }
+        ];
+
+        let currentFilter = 'todos';
+        let heroColorKey = 'white';
+        let heroSize = '40';
+        let wishlist = [];
+        let cart = [{
+            id: 99,
+            name: "Aero X Carbon Pro",
+            categoryLabel: "Carbon Series",
+            price: 899.90,
+            img: heroEditions.white.img,
+            selectedSize: "40 · GLACIER WHITE",
+            qty: 1
+        }];
+        let appliedCoupon = null;
+        let activeModalProduct = null;
+        let selectedModalSize = null;
+
+        const formatBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        // Troca de cor no Hero
+        function changeHeroColor(key, btn) {
+            heroColorKey = key;
+            const edition = heroEditions[key];
+            const img = document.getElementById('heroShoeImg');
+            img.style.opacity = '0.35';
+            setTimeout(() => {
+                img.src = edition.img;
+                img.style.opacity = '1';
+            }, 150);
+
+            document.getElementById('heroColorLabel').textContent = edition.label;
+            document.querySelectorAll('.color-switch').forEach(b => {
+                b.className = 'color-switch flex items-center gap-2 p-2 rounded-xl bg-white border border-midnight/15 hover:border-midnight/40 transition';
+            });
+            btn.className = 'color-switch active flex items-center gap-2 p-2 rounded-xl bg-white border-2 border-cobalt shadow-sm transition';
+        }
+
+        // Toggle Raio-X
+        function toggleXray() {
+            const overlay = document.getElementById('xrayOverlay');
+            const btn = document.getElementById('xrayBtn');
+            const isHidden = overlay.classList.contains('hidden');
+            overlay.classList.toggle('hidden');
+            if (isHidden) {
+                btn.classList.add('bg-cobalt', 'text-white', 'border-cobalt');
+                btn.classList.remove('bg-white');
+            } else {
+                btn.classList.remove('bg-cobalt', 'text-white', 'border-cobalt');
+                btn.classList.add('bg-white');
+            }
+        }
+
+        // Tamanho Hero & Adicionar
+        function selectHeroSize(size, btn) {
+            heroSize = size;
+            document.querySelectorAll('.hero-size-btn').forEach(b => {
+                b.className = 'hero-size-btn py-2.5 rounded-xl bg-white border border-midnight/15 font-mono text-xs text-steel hover:border-midnight transition';
+            });
+            btn.className = 'hero-size-btn py-2.5 rounded-xl bg-midnight border border-midnight font-mono text-xs font-bold text-white shadow-sm transition';
+        }
+
+        function addHeroToCart() {
+            const edition = heroEditions[heroColorKey];
+            const product = {
+                id: 99,
+                name: "Aero X Carbon Pro",
+                categoryLabel: "Carbon Series",
+                price: 899.90,
+                img: edition.img
+            };
+            addToCart(product, `${heroSize} · ${edition.label}`);
+        }
+
+        // Abas de Engenharia
+        function selectTechLayer(idx, btn) {
+            const data = techLayers[idx];
+            document.querySelectorAll('.tech-tab').forEach(t => {
+                t.className = 'tech-tab text-left p-5 rounded-2xl bg-white/70 border border-midnight/10 hover:bg-white transition';
+            });
+            btn.className = 'tech-tab text-left p-5 rounded-2xl bg-white border-2 border-cobalt shadow-sm transition';
+
+            document.getElementById('techBadge').textContent = data.badge;
+            document.getElementById('techTitle').textContent = data.title;
+            document.getElementById('techDesc').textContent = data.desc;
+            document.getElementById('techStat1').textContent = data.s1;
+            document.getElementById('techLabel1').textContent = data.l1;
+            document.getElementById('techStat2').textContent = data.s2;
+            document.getElementById('techLabel2').textContent = data.l2;
+            document.getElementById('techStat3').textContent = data.s3;
+            document.getElementById('techLabel3').textContent = data.l3;
+        }
+
+        // Catálogo
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filtered = currentFilter === 'todos' ? products : products.filter(p => p.category === currentFilter);
+
+            grid.innerHTML = filtered.map(p => {
+                const isWished = wishlist.includes(p.id);
+                return `
+                <article class="product-card bg-white border border-midnight/10 rounded-2xl overflow-hidden flex flex-col animate-fade-up">
+                    <div class="relative aspect-[4/4.3] overflow-hidden bg-mist cursor-pointer" onclick="openModal(${p.id})">
+                        <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover">
+                        ${p.badge ? `<span class="absolute top-3 left-3 bg-midnight text-white font-mono text-[10px] font-medium px-2.5 py-1 rounded-full">${p.badge}</span>` : ''}
+                        <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur border border-midnight/10 flex items-center justify-center text-xs hover:scale-110 transition ${isWished ? 'text-red-500' : 'text-midnight'}">
+                            <i class="${isWished ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-cobalt font-semibold">${p.categoryLabel}</span>
+                        <h3 onclick="openModal(${p.id})" class="font-display font-bold text-base sm:text-lg mt-1 cursor-pointer hover:text-cobalt transition">${p.name}</h3>
+                        <div class="mt-auto pt-4 flex items-center justify-between">
+                            <div>
+                                ${p.oldPrice ? `<span class="font-mono text-[11px] text-steel line-through block">${formatBRL(p.oldPrice)}</span>` : ''}
+                                <span class="font-mono font-bold text-base text-midnight">${formatBRL(p.price)}</span>
+                            </div>
+                            <button onclick="quickAdd(${p.id})" class="w-9 h-9 rounded-full bg-mist border border-midnight/10 hover:bg-cobalt hover:text-white hover:border-cobalt text-midnight flex items-center justify-center transition" title="Adicionar à sacola">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function filterProducts(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = 'filter-btn px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-midnight text-white font-bold transition whitespace-nowrap';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-white border border-midnight/10 text-steel hover:text-midnight transition whitespace-nowrap';
+                }
+            });
+            renderProducts();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => filterProducts(btn.dataset.filter));
         });
 
-        const sizes = document.querySelectorAll('.size-option');
-        sizes.forEach(size => {
-            size.addEventListener('click', () => {
-                sizes.forEach(s => {
-                    s.classList.remove('size-selected');
-                    s.classList.add('border-gray-700', 'text-gray-500');
-                });
-                size.classList.add('size-selected');
-                size.classList.remove('border-gray-700', 'text-gray-500');
-            });
+        function toggleWishlist(id) {
+            const idx = wishlist.indexOf(id);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast('Removido dos favoritos.');
+            } else {
+                wishlist.push(id);
+                showToast('Salvo nos favoritos.');
+            }
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+            renderProducts();
+        }
+
+        // Carrinho
+        function quickAdd(id) {
+            const p = products.find(item => item.id === id);
+            addToCart(p, p.sizes[0]);
+        }
+
+        function addToCart(product, size) {
+            const existing = cart.find(item => item.id === product.id && item.selectedSize === size);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, selectedSize: size, qty: 1 });
+            updateCartUI();
+            showToast(`${product.name} adicionado à sacola.`);
+            openCart();
+        }
+
+        function changeQty(idx, delta) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function applyCoupon() {
+            const input = document.getElementById('couponInput');
+            const code = input.value.trim().toUpperCase();
+            if (code === 'AERO10') {
+                appliedCoupon = { code, pct: 0.10 };
+                input.value = '';
+                updateCartUI();
+                showToast('Cupom AERO10 aplicado (10% OFF).');
+            } else {
+                showToast('Cupom inválido. Tente AERO10.');
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const countEl = document.getElementById('cartHeaderCount');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const discountRow = document.getElementById('couponDiscountRow');
+            const discountEl = document.getElementById('cartCouponDiscount');
+            const couponLabel = document.getElementById('couponCodeLabel');
+            const finalEl = document.getElementById('cartFinalTotal');
+            const pixEl = document.getElementById('cartPixTotal');
+            const freeText = document.getElementById('freeShippingText');
+            const freeBar = document.getElementById('freeShippingBar');
+
+            const totalItems = cart.reduce((a, b) => a + b.qty, 0);
+            const subtotal = cart.reduce((a, b) => a + b.price * b.qty, 0);
+            const discount = appliedCoupon ? subtotal * appliedCoupon.pct : 0;
+            const finalTotal = Math.max(subtotal - discount, 0);
+            const pixTotal = finalTotal * 0.95;
+
+            badge.textContent = totalItems;
+            countEl.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+            subtotalEl.textContent = formatBRL(subtotal);
+            finalEl.textContent = formatBRL(finalTotal);
+            pixEl.textContent = formatBRL(pixTotal);
+
+            if (appliedCoupon && subtotal > 0) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                couponLabel.textContent = appliedCoupon.code;
+                discountEl.textContent = `- ${formatBRL(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+
+            const threshold = 499;
+            if (subtotal >= threshold) {
+                freeText.innerHTML = 'Você desbloqueou <span class="text-cobalt font-bold">FRETE GRÁTIS EXPRESS</span>';
+                freeBar.style.width = '100%';
+            } else {
+                freeText.innerHTML = `Faltam <span class="font-bold">${formatBRL(threshold - subtotal)}</span> para Frete Grátis`;
+                freeBar.style.width = `${Math.min((subtotal / threshold) * 100, 100)}%`;
+            }
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-steel">
+                        <i class="fa-solid fa-bag-shopping text-2xl mb-3 opacity-40"></i>
+                        <p class="font-display text-base uppercase text-midnight font-bold">Sua sacola está vazia</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-3.5 p-3 rounded-2xl bg-white border border-midnight/10 shadow-sm">
+                    <img src="${item.img}" alt="${item.name}" class="w-20 h-22 object-cover rounded-xl bg-mist flex-shrink-0">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <h4 class="font-display font-bold text-sm leading-tight text-midnight">${item.name}</h4>
+                                <span class="font-mono text-[10px] text-cobalt uppercase font-semibold">${item.selectedSize}</span>
+                            </div>
+                            <button onclick="removeItem(${idx})" class="text-steel hover:text-red-500 text-xs p-1"><i class="fa-regular fa-trash-can"></i></button>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="inline-flex items-center bg-mist border border-midnight/10 rounded-full">
+                                <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 text-xs hover:text-cobalt">-</button>
+                                <span class="font-mono text-xs px-2 font-semibold">${item.qty}</span>
+                                <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 text-xs hover:text-cobalt">+</button>
+                            </div>
+                            <span class="font-mono text-sm font-bold text-midnight">${formatBRL(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const cartDrawer = document.getElementById('cartDrawer');
+        function openCart() { cartDrawer.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function closeCart() { cartDrawer.classList.add('hidden'); document.body.style.overflow = ''; }
+        document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+        document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+        document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+        function checkoutAction() {
+            if (cart.length === 0) return showToast('Adicione itens à sacola.');
+            closeCart();
+            showToast('Redirecionando para checkout seguro...');
+        }
+
+        const modal = document.getElementById('productModal');
+        function openModal(id) {
+            const p = products.find(item => item.id === id);
+            activeModalProduct = p;
+            selectedModalSize = p.sizes[0];
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalCategory').textContent = p.categoryLabel;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalPrice').textContent = formatBRL(p.price);
+            document.getElementById('modalPixPrice').textContent = `${formatBRL(p.price * 0.95)} no Pix (-5%)`;
+            document.getElementById('modalDesc').textContent = p.desc;
+            renderModalSizes();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderModalSizes() {
+            document.getElementById('modalSizes').innerHTML = activeModalProduct.sizes.map(s => `
+                <button onclick="selectedModalSize='${s}'; renderModalSizes();" 
+                        class="px-4 py-2 rounded-full font-mono text-xs border transition ${selectedModalSize === s ? 'bg-midnight text-white border-midnight font-bold' : 'border-midnight/15 text-steel hover:border-midnight'}">
+                    ${s}
+                </button>
+            `).join('');
+        }
+
+        function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; }
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+        document.getElementById('modalAddBtn').addEventListener('click', () => {
+            if (activeModalProduct) { addToCart(activeModalProduct, selectedModalSize); closeModal(); }
         });
+
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        function closeMobileMenu() { mobileDrawer.classList.add('hidden'); document.body.style.overflow = ''; }
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => { mobileDrawer.classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
+        document.getElementById('closeMobileBtn').addEventListener('click', closeMobileMenu);
+        document.getElementById('mobileBackdrop').addEventListener('click', closeMobileMenu);
+
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2600);
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Inscrição confirmada no Aero.X Lab!');
+        }
+
+        renderProducts();
+        updateCartUI();
     </script>
 </body>
 </html>
